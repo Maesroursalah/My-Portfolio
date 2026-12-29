@@ -46,6 +46,7 @@ export interface CaseStudy {
   metrics: { label: string; value: string }[];
   deliverables: string[];
   gallery: string[];
+  screenshots?: string[];
   liveUrl?: string;
   behanceUrl?: string;
   embedLiveUrl?: string;
@@ -73,6 +74,16 @@ export interface CaseStudy {
   strategicTakeaway?: {
     summary: string;
     keyGrowthTakeaway: string;
+  };
+  isFeatured?: boolean;
+  dashboardSpecs?: {
+    title: string;
+    subtitle: string;
+    summary: string;
+    previewImage?: string;
+    screenshots?: string[];
+    highlights: { label: string; value: string }[];
+    modules: { title: string; text: string }[];
   };
 }
 

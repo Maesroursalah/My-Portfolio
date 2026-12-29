@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Sparkles, CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { useLanguage } from './LanguageContext';
 
 export const Process: React.FC = () => {
@@ -54,67 +54,59 @@ export const Process: React.FC = () => {
   ];
 
   return (
-    <section id="process" className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 z-10 relative">
+    <section id="process" className="py-8 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10 z-10 relative">
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#572A26] pb-8">
-        <div className="space-y-3">
-          <div className="flex items-center gap-2 text-xs font-display text-[#D68379] font-bold tracking-widest uppercase">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>{t('process_kicker')}</span>
-          </div>
-          <h2 className="text-4xl sm:text-6xl lg:text-7xl font-serif font-bold tracking-tight text-[#fff8f0]">
-            {t('process_title')}
-          </h2>
-          <p className="text-rose-200/80 max-w-xl text-base sm:text-lg font-sans font-light">
-            {t('process_subtitle')}
-          </p>
-        </div>
+      <div className="border-b border-[#E3ECEA] pb-5 sm:pb-6 space-y-1.5 sm:space-y-2">
+        <p className="text-xs font-semibold text-[#629F96]">
+          {t('process_kicker').replace(/^\d+\s*\/\/\s*/, '')}
+        </p>
+        <h2 className="text-2xl sm:text-5xl font-bold tracking-tight text-[#182026]">
+          {t('process_title')}
+        </h2>
+        <p className="text-[#55626B] max-w-xl text-sm sm:text-lg leading-relaxed">
+          {t('process_subtitle')}
+        </p>
       </div>
 
-      {/* 4-Step Cards Grid / Sticky List */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {/* 4-Step Cards Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
         {processSteps.map((step, idx) => (
           <motion.div
             key={step.step}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.5, delay: idx * 0.1 }}
-            className="group p-8 sm:p-10 rounded-3xl bg-[#251110] border border-[#572A26] hover:border-[#D68379] transition-all duration-300 shadow-xl space-y-6 flex flex-col justify-between"
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.35, delay: idx * 0.06 }}
+            className="group p-5 sm:p-8 rounded-2xl bg-white border border-[#E3ECEA] hover:border-[#629F96] transition-all duration-300 shadow-[0_4px_20px_rgba(24,32,38,0.03)] hover:shadow-[0_12px_30px_rgba(98,159,150,0.12)] space-y-4 sm:space-y-5 flex flex-col justify-between"
           >
-            <div className="space-y-4">
+            <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-4xl sm:text-5xl font-serif font-bold text-[#D68379]">
+                <div className="w-11 h-11 rounded-xl bg-[#EDF6F5] border border-[#DCECE9] flex items-center justify-center text-base font-bold text-[#629F96] tabular-nums">
                   {step.step}
-                </span>
-                <span className="text-xs font-display px-3 py-1 rounded-full bg-[#381B19] text-rose-200 border border-[#572A26] uppercase">
-                  {t('phase_label')} {idx + 1}
-                </span>
-              </div>
-
-              <div className="space-y-1">
-                <h3 className="text-2xl font-serif font-bold text-[#fff8f0] tracking-tight">
-                  {step.title}
-                </h3>
-                <p className="text-xs font-display text-[#D68379] font-bold uppercase tracking-wider">
+                </div>
+                <span className="text-xs font-medium text-[#7A8790]">
                   {step.subtitle}
-                </p>
+                </span>
               </div>
 
-              <p className="text-sm sm:text-base text-rose-200/80 font-sans font-light leading-relaxed">
+              <h3 className="text-xl font-bold text-[#182026] tracking-tight">
+                {step.title}
+              </h3>
+
+              <p className="text-sm text-[#55626B] leading-relaxed">
                 {step.description}
               </p>
             </div>
 
             {/* Key Actions List */}
-            <div className="pt-4 border-t border-[#381B19] space-y-2">
-              <span className="text-[11px] font-display uppercase text-rose-300/60 font-semibold block">
-                {t('milestones_label')}
+            <div className="pt-4 border-t border-[#EEF4F3] space-y-2.5">
+              <span className="text-xs font-semibold text-[#182026] block">
+                {t('process_milestones_label')}
               </span>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-rose-200/90 font-sans">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#55626B]">
                 {step.keyActions.map((action, aIdx) => (
                   <li key={aIdx} className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#D68379] shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#629F96] shrink-0" />
                     <span>{action}</span>
                   </li>
                 ))}

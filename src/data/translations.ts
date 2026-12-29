@@ -1,5 +1,3 @@
-import { Language } from '../components/LanguageContext';
-
 export interface LocalizedProject {
   id: string;
   title: string;
@@ -73,7 +71,7 @@ export const DICTIONARY = {
 
     // Marquee
     marquee_trusted: 'TRUSTED BY INNOVATIVE BRANDS & INDUSTRY PARTNERS',
-    marquee_global: 'GLOBAL CLIENTELE',
+    marquee_global: 'CASABLANCA · MOROCCO',
 
     // Selected Work
     work_kicker: '01 // PORTFOLIO SHOWCASE',
@@ -112,6 +110,8 @@ export const DICTIONARY = {
     project_ozonexpress_desc: 'Commercial print catalog, editorial brand layout, corporate brochure & product presentation.',
     project_blackhole_title: 'Black Hole Identity',
     project_blackhole_desc: 'Futuristic logo concept, kinetic geometry & modern emblem branding exploration.',
+    project_habillage_motobikes_title: 'Habillage Motobikes',
+    project_habillage_motobikes_desc: 'Custom motorcycle decal kits, racing liveries & graphic body wraps.',
     view_full_gallery: 'View Full Gallery',
     view_project_action: 'View Project Details',
 
@@ -281,7 +281,7 @@ export const DICTIONARY = {
 
     // Marquee
     marquee_trusted: 'CHOISI PAR DES MARQUES INNOVANTES ET DES PARTENAIRES INDUSTRIELS',
-    marquee_global: 'CLIENTÈLE INTERNATIONALE',
+    marquee_global: 'CASABLANCA · MAROC',
 
     // Selected Work
     work_kicker: '01 // PORTFOLIO SÉLECTIONNÉ',
@@ -320,6 +320,8 @@ export const DICTIONARY = {
     project_ozonexpress_desc: 'Catalogue imprimé commercial, mise en page éditoriale, brochure d’entreprise et présentation de produits.',
     project_blackhole_title: 'Identité Black Hole',
     project_blackhole_desc: 'Concept de logo futuriste, géométrie cinétique et exploration de marque moderne.',
+    project_habillage_motobikes_title: 'Habillage Motobikes',
+    project_habillage_motobikes_desc: 'Kits déco sur-mesure, habillages graphiques et covering racing pour motos.',
     view_full_gallery: 'Voir la Galerie Complète',
     view_project_action: 'Voir les Détails du Projet',
 
@@ -489,7 +491,7 @@ export const DICTIONARY = {
 
     // Marquee
     marquee_trusted: 'موثوق من قبل علامات تجارية رائدة وشركاء متميزين',
-    marquee_global: 'عملاء في مختلف الأسواق',
+    marquee_global: 'الدار البيضاء · المغرب',
 
     // Selected Work
     work_kicker: '01 // معرض الأعمال المختارة',
@@ -528,6 +530,8 @@ export const DICTIONARY = {
     project_ozonexpress_desc: 'كتالوج مطبوع تجاري وتنسيق تحريري متكامل وبروشور لعرض المنتجات باحترافية.',
     project_blackhole_title: 'هوية Black Hole',
     project_blackhole_desc: 'شعار بمفهوم مستقبلي، هندسة حركية وتصميم رمز بصري عصري.',
+    project_habillage_motobikes_title: 'Habillage Motobikes',
+    project_habillage_motobikes_desc: 'تصميم ملصقات وتغليف احترافي مخصص للدراجات النارية.',
     view_full_gallery: 'عرض المعرض الكامل',
     view_project_action: 'عرض تفاصيل المشروع',
 

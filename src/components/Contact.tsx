@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { z } from 'zod';
 import confetti from 'canvas-confetti';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { Sparkles, Mail, Send, Phone, MapPin, CheckCircle2, AlertCircle, ArrowUpRight, Github, Linkedin, Building2 } from 'lucide-react';
+import { Mail, Send, Phone, MapPin, CheckCircle2, AlertCircle, ArrowUpRight, Github, Linkedin, Building2 } from 'lucide-react';
 import { useLanguage } from './LanguageContext';
 
 export const Contact: React.FC = () => {
@@ -13,8 +13,8 @@ export const Contact: React.FC = () => {
     name: z.string().min(2, language === 'ar' ? 'يجب أن يكون الاسم حرفين على الأقل' : language === 'fr' ? 'Le nom doit comporter au moins 2 caractères' : 'Name must be at least 2 characters'),
     email: z.string().email(language === 'ar' ? 'يرجى إدخال بريد إلكتروني صالح' : language === 'fr' ? 'Veuillez saisir une adresse e-mail valide' : 'Please enter a valid work email address'),
     company: z.string().optional(),
-    engagementType: z.string().min(1, 'Please select an engagement type'),
-    projectType: z.string().min(1, 'Please select an area of interest'),
+    engagementType: z.string().min(1, language === 'ar' ? 'يرجى اختيار نوع التعاقد' : language === 'fr' ? 'Veuillez sélectionner un type de collaboration' : 'Please select an engagement type'),
+    projectType: z.string().min(1, language === 'ar' ? 'يرجى اختيار مجال الاهتمام' : language === 'fr' ? 'Veuillez sélectionner un domaine principal' : 'Please select an area of interest'),
     message: z.string().min(10, language === 'ar' ? 'يجب أن تكون الرسالة 10 أحرف على الأقل' : language === 'fr' ? 'Le message doit comporter au moins 10 caractères' : 'Message must be at least 10 characters long'),
   });
 
@@ -24,7 +24,7 @@ export const Contact: React.FC = () => {
     name: '',
     email: '',
     company: '',
-    engagementType: 'Full-Time Position',
+    engagementType: 'full-time',
     projectType: 'Senior Product Designer & Frontend Lead',
     message: '',
   });
@@ -34,7 +34,6 @@ export const Contact: React.FC = () => {
   const [submitSuccess, setSubmitSuccess] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
 
-  // Listen for custom service selection from Services component
   useEffect(() => {
     const handleSelectService = (e: Event) => {
       const customEvent = e as CustomEvent<string>;
@@ -80,7 +79,6 @@ export const Contact: React.FC = () => {
     setSubmitSuccess(null);
     setServerError(null);
 
-    // Validate with Zod
     const validation = contactSchema.safeParse(formData);
     if (!validation.success) {
       const fieldErrors: Partial<Record<keyof FormData, string>> = {};
@@ -107,26 +105,26 @@ export const Contact: React.FC = () => {
 
       if (res.ok && data.success) {
         setSubmitSuccess(
-          language === 'ar' 
-            ? 'تم إرسال رسالتك بنجاح! سأتواصل معك قريباً.' 
-            : language === 'fr' 
-            ? 'Message envoyé avec succès ! Je vous répondrai sous peu.' 
+          language === 'ar'
+            ? 'تم إرسال رسالتك بنجاح! سأتواصل معك قريباً.'
+            : language === 'fr'
+            ? 'Message envoyé avec succès ! Je vous répondrai sous peu.'
             : data.message || 'Inquiry sent successfully!'
         );
         setFormData({
           name: '',
           email: '',
           company: '',
-          engagementType: 'Full-Time Position',
+          engagementType: 'full-time',
           projectType: 'Senior Product Designer & Frontend Lead',
           message: '',
         });
 
         confetti({
-          particleCount: 80,
+          particleCount: 70,
           spread: 70,
           origin: { y: 0.6 },
-          colors: ['#D68379', '#C8746B', '#B85C52'],
+          colors: ['#629F96', '#4E8A81', '#BCE0DA'],
         });
       } else {
         setServerError(
@@ -151,45 +149,34 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 z-10 relative">
-      {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#572A26] pb-8">
-        <div className="space-y-3">
-          <div className="flex items-center gap-2 text-xs font-display text-[#D68379] font-bold tracking-widest uppercase">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>{t('contact_kicker')}</span>
-          </div>
-          <h2 className="text-4xl sm:text-6xl lg:text-7xl font-serif font-bold tracking-tight text-[#fff8f0]">
+    <section id="contact" className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 z-10 relative">
+      {/* Clean Sage-Mint Container Banner matching reference */}
+      <div className="p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-[#EDF6F5] via-[#F5FAFA] to-[#FFFFFF] border border-[#DCECE9] shadow-[0_6px_28px_rgba(24,32,38,0.04)] space-y-8">
+        <div className="space-y-2">
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#182026]">
             {t('contact_title')}
           </h2>
-          <p className="text-rose-200/80 max-w-xl text-base sm:text-lg font-sans font-light">
+          <p className="text-[#55626B] max-w-xl text-sm sm:text-base">
             {t('contact_subtitle')}
           </p>
         </div>
-      </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-        {/* Left Info Column */}
-        <div className="lg:col-span-5 space-y-8">
-          <div className="p-8 rounded-3xl bg-[#251110] text-[#fff8f0] border border-[#572A26] space-y-6 shadow-xl">
-            <span className="text-xs font-display text-[#D68379] font-bold uppercase tracking-widest block">
-              {t('contact_direct_channels')}
-            </span>
-
-            <div className="space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Left Info Column */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="space-y-3.5">
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
-                className="group flex items-center gap-4 p-4 rounded-2xl bg-[#150B0A] border border-[#381B19] hover:border-[#D68379] transition-colors"
-                data-cursor="EMAIL"
+                className="group flex items-center gap-4 p-4 rounded-2xl bg-white border border-[#E3ECEA] hover:border-[#629F96] transition-colors shadow-sm"
               >
-                <div className="p-3 rounded-xl bg-[#381B19] text-[#D68379] group-hover:bg-[#D68379] group-hover:text-[#fff8f0] transition-colors">
+                <div className="p-2.5 rounded-xl bg-[#EDF6F5] text-[#629F96] group-hover:bg-[#629F96] group-hover:text-white transition-colors">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-xs font-display text-rose-300/60 block uppercase">
+                  <span className="text-xs font-medium text-[#7A8790] block">
                     {t('contact_email_label')}
                   </span>
-                  <span className="text-sm font-display font-bold text-[#fff8f0] group-hover:text-[#D68379] transition-colors">
+                  <span className="text-sm font-semibold text-[#182026] group-hover:text-[#629F96] transition-colors">
                     {PERSONAL_INFO.email}
                   </span>
                 </div>
@@ -199,49 +186,43 @@ export const Contact: React.FC = () => {
                 href={PERSONAL_INFO.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-4 p-4 rounded-2xl bg-[#150B0A] border border-[#381B19] hover:border-[#D68379] transition-colors"
-                data-cursor="WHATSAPP"
+                className="group flex items-center gap-4 p-4 rounded-2xl bg-white border border-[#E3ECEA] hover:border-[#629F96] transition-colors shadow-sm"
               >
-                <div className="p-3 rounded-xl bg-[#381B19] text-[#D68379] group-hover:bg-[#D68379] group-hover:text-[#fff8f0] transition-colors">
+                <div className="p-2.5 rounded-xl bg-[#EDF6F5] text-[#629F96] group-hover:bg-[#629F96] group-hover:text-white transition-colors">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-xs font-display text-rose-300/60 block uppercase">
+                  <span className="text-xs font-medium text-[#7A8790] block">
                     {t('contact_phone_label')}
                   </span>
-                  <span className="text-sm font-display font-bold text-[#fff8f0] group-hover:text-[#D68379] transition-colors">
-                    WhatsApp Chat
+                  <span className="text-sm font-semibold text-[#182026] group-hover:text-[#629F96] transition-colors">
+                    Discussion WhatsApp · {PERSONAL_INFO.phone}
                   </span>
                 </div>
               </a>
 
-              <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#150B0A] border border-[#381B19]">
-                <div className="p-3 rounded-xl bg-[#381B19] text-[#D68379]">
+              <div className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-[#E3ECEA] shadow-sm">
+                <div className="p-2.5 rounded-xl bg-[#EDF6F5] text-[#629F96]">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-xs font-display text-rose-300/60 block uppercase">
+                  <span className="text-xs font-medium text-[#7A8790] block">
                     {t('contact_location_label')}
                   </span>
-                  <span className="text-sm font-display font-bold text-[#fff8f0]">
+                  <span className="text-sm font-semibold text-[#182026]">
                     {PERSONAL_INFO.location} (UTC+1)
                   </span>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* Social Profiles Grid */}
-          <div className="space-y-3">
-            <span className="text-xs font-display text-rose-300/70 uppercase tracking-widest block font-semibold">
-              {t('contact_social_label')}
-            </span>
+            {/* Social Links */}
             <div className="flex flex-wrap gap-2">
               <a
                 href={PERSONAL_INFO.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-2xl bg-[#251110] border border-[#572A26] text-xs font-display font-bold text-rose-200 hover:border-[#D68379] hover:text-[#fff8f0] flex items-center gap-1.5 transition-colors"
+                className="px-3.5 py-2 rounded-xl bg-white border border-[#E3ECEA] text-xs font-semibold text-[#55626B] hover:border-[#629F96] hover:text-[#629F96] flex items-center gap-1.5 transition-colors"
               >
                 <Linkedin className="w-3.5 h-3.5" />
                 <span>LinkedIn</span>
@@ -250,7 +231,7 @@ export const Contact: React.FC = () => {
                 href={PERSONAL_INFO.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-2xl bg-[#251110] border border-[#572A26] text-xs font-display font-bold text-rose-200 hover:border-[#D68379] hover:text-[#fff8f0] flex items-center gap-1.5 transition-colors"
+                className="px-3.5 py-2 rounded-xl bg-white border border-[#E3ECEA] text-xs font-semibold text-[#55626B] hover:border-[#629F96] hover:text-[#629F96] flex items-center gap-1.5 transition-colors"
               >
                 <Github className="w-3.5 h-3.5" />
                 <span>GitHub</span>
@@ -259,197 +240,175 @@ export const Contact: React.FC = () => {
                 href={PERSONAL_INFO.socials.behance}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-2xl bg-[#251110] border border-[#572A26] text-xs font-display font-bold text-rose-200 hover:border-[#D68379] hover:text-[#fff8f0] flex items-center gap-1.5 transition-colors"
+                className="px-3.5 py-2 rounded-xl bg-white border border-[#E3ECEA] text-xs font-semibold text-[#55626B] hover:border-[#629F96] hover:text-[#629F96] flex items-center gap-1.5 transition-colors"
               >
                 <span>Behance</span>
-                <ArrowUpRight className="w-3.5 h-3.5 rtl:rotate-90" />
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
               <a
                 href={PERSONAL_INFO.socials.dribbble}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-2xl bg-[#251110] border border-[#572A26] text-xs font-display font-bold text-rose-200 hover:border-[#D68379] hover:text-[#fff8f0] flex items-center gap-1.5 transition-colors"
+                className="px-3.5 py-2 rounded-xl bg-white border border-[#E3ECEA] text-xs font-semibold text-[#55626B] hover:border-[#629F96] hover:text-[#629F96] flex items-center gap-1.5 transition-colors"
               >
                 <span>Dribbble</span>
-                <ArrowUpRight className="w-3.5 h-3.5 rtl:rotate-90" />
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>
-        </div>
 
-        {/* Right Form Column */}
-        <div className="lg:col-span-7">
-          <form
-            onSubmit={handleSubmit}
-            className="p-8 sm:p-10 rounded-3xl bg-[#251110] border border-[#572A26] shadow-xl space-y-6"
-          >
-            <div className="flex items-center justify-between border-b border-[#381B19] pb-4">
-              <h3 className="text-xl font-serif font-bold text-[#fff8f0]">
-                {t('contact_form_title')}
-              </h3>
-              <span className="text-xs font-display text-[#D68379] font-bold uppercase tracking-wider">
-                {t('contact_form_confidential')}
-              </span>
-            </div>
+          {/* Right Form Column */}
+          <div className="lg:col-span-7">
+            <form
+              onSubmit={handleSubmit}
+              className="p-6 sm:p-8 rounded-2xl bg-white border border-[#E3ECEA] shadow-sm space-y-5"
+            >
+              {submitSuccess && (
+                <motion.div
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="p-4 rounded-xl bg-[#EDF6F5] border border-[#629F96] text-[#2F635B] text-sm font-medium flex items-start gap-3"
+                >
+                  <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-[#629F96]" />
+                  <span>{submitSuccess}</span>
+                </motion.div>
+              )}
 
-            {submitSuccess && (
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm font-medium flex items-start gap-3"
-              >
-                <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-emerald-400" />
-                <span>{submitSuccess}</span>
-              </motion.div>
-            )}
+              {serverError && (
+                <motion.div
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium flex items-start gap-3"
+                >
+                  <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-red-500" />
+                  <span>{serverError}</span>
+                </motion.div>
+              )}
 
-            {serverError && (
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="p-4 rounded-2xl bg-red-500/15 border border-red-500/40 text-red-300 text-sm font-medium flex items-start gap-3"
-              >
-                <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-red-400" />
-                <span>{serverError}</span>
-              </motion.div>
-            )}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-[#182026]">
+                    {t('contact_form_name')} *
+                  </label>
+                  <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder={language === 'ar' ? 'مثال: محمد العمري' : 'Votre nom complet'}
+                    className={`w-full px-4 py-2.5 rounded-xl bg-[#F8FBFA] border ${
+                      errors.name ? 'border-red-400' : 'border-[#DCE7E5]'
+                    } focus:outline-none focus:border-[#629F96] text-sm text-[#182026] placeholder:text-[#8A979E]`}
+                  />
+                  {errors.name && <span className="text-xs text-red-500">{errors.name}</span>}
+                </div>
 
-            {/* Name & Email Fields */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label className="text-xs font-display uppercase font-semibold text-rose-200">
-                  {t('contact_input_name')} *
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-[#182026]">
+                    {t('contact_form_email')} *
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="Votre adresse e-mail"
+                    className={`w-full px-4 py-2.5 rounded-xl bg-[#F8FBFA] border ${
+                      errors.email ? 'border-red-400' : 'border-[#DCE7E5]'
+                    } focus:outline-none focus:border-[#629F96] text-sm text-[#182026] placeholder:text-[#8A979E]`}
+                  />
+                  {errors.email && <span className="text-xs text-red-500">{errors.email}</span>}
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-[#182026] flex items-center gap-1.5">
+                  <Building2 className="w-3.5 h-3.5 text-[#629F96]" />
+                  <span>{t('contact_form_company')}</span>
                 </label>
                 <input
                   type="text"
-                  name="name"
-                  value={formData.name}
+                  name="company"
+                  value={formData.company}
                   onChange={handleChange}
-                  placeholder={language === 'ar' ? 'مثال: محمد العمري' : language === 'fr' ? 'ex. Jean-Luc Picard' : 'e.g. Jean-Luc Picard'}
-                  className={`w-full px-4 py-3 rounded-xl bg-[#150B0A] border ${
-                    errors.name ? 'border-red-500' : 'border-[#381B19]'
-                  } focus:outline-none focus:border-[#D68379] text-sm text-[#fff8f0] font-sans`}
+                  placeholder="Entreprise / Organisation"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#F8FBFA] border border-[#DCE7E5] focus:outline-none focus:border-[#629F96] text-sm text-[#182026] placeholder:text-[#8A979E]"
                 />
-                {errors.name && <span className="text-xs text-red-400 font-display">{errors.name}</span>}
               </div>
 
-              <div className="space-y-2">
-                <label className="text-xs font-display uppercase font-semibold text-rose-200">
-                  {t('contact_input_email')} *
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-[#182026]">
+                  {t('contact_form_engagement')} *
                 </label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
+                <div className="grid grid-cols-2 gap-2">
+                  {engagementOptions.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setFormData((prev) => ({ ...prev, engagementType: opt.id }))}
+                      className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                        formData.engagementType === opt.id
+                          ? 'bg-[#629F96] text-white border-[#629F96]'
+                          : 'bg-[#F8FBFA] border-[#DCE7E5] text-[#55626B] hover:border-[#629F96]'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-[#182026]">
+                  {t('contact_form_interest')} *
+                </label>
+                <select
+                  name="projectType"
+                  value={formData.projectType}
                   onChange={handleChange}
-                  placeholder={language === 'ar' ? 'مثال: mohamed@company.com' : 'e.g. j.picard@company.com'}
-                  className={`w-full px-4 py-3 rounded-xl bg-[#150B0A] border ${
-                    errors.email ? 'border-red-500' : 'border-[#381B19]'
-                  } focus:outline-none focus:border-[#D68379] text-sm text-[#fff8f0] font-sans`}
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#F8FBFA] border border-[#DCE7E5] focus:outline-none focus:border-[#629F96] text-sm text-[#182026]"
+                >
+                  {projectTypeOptions.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-[#182026]">
+                  {t('contact_form_message')} *
+                </label>
+                <textarea
+                  name="message"
+                  rows={4}
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder={t('contact_form_placeholder_msg')}
+                  className={`w-full px-4 py-2.5 rounded-xl bg-[#F8FBFA] border ${
+                    errors.message ? 'border-red-400' : 'border-[#DCE7E5]'
+                  } focus:outline-none focus:border-[#629F96] text-sm text-[#182026] placeholder:text-[#8A979E]`}
                 />
-                {errors.email && <span className="text-xs text-red-400 font-display">{errors.email}</span>}
+                {errors.message && <span className="text-xs text-red-500">{errors.message}</span>}
               </div>
-            </div>
 
-            {/* Company / Organization Name */}
-            <div className="space-y-2">
-              <label className="text-xs font-display uppercase font-semibold text-rose-200 flex items-center gap-1.5">
-                <Building2 className="w-3.5 h-3.5 text-[#D68379]" />
-                <span>{t('contact_input_company')}</span>
-              </label>
-              <input
-                type="text"
-                name="company"
-                value={formData.company}
-                onChange={handleChange}
-                placeholder={language === 'ar' ? 'اسم الشركة أو الوكالة' : language === 'fr' ? 'ex. Nom de l’entreprise / Agence' : 'e.g. Enterprise Software Corp / Agency Name'}
-                className="w-full px-4 py-3 rounded-xl bg-[#150B0A] border border-[#381B19] focus:outline-none focus:border-[#D68379] text-sm text-[#fff8f0] font-sans"
-              />
-            </div>
-
-            {/* Engagement Model */}
-            <div className="space-y-2">
-              <label className="text-xs font-display uppercase font-semibold text-rose-200">
-                {t('contact_input_opportunity')} *
-              </label>
-              <div className="grid grid-cols-2 gap-2">
-                {engagementOptions.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => setFormData((prev) => ({ ...prev, engagementType: opt.id }))}
-                    className={`py-2.5 px-3 rounded-xl text-xs font-display font-bold border transition-all cursor-pointer ${
-                      formData.engagementType === opt.id
-                        ? 'bg-gradient-to-r from-[#B85C52] to-[#D68379] text-[#fff8f0] border-[#D68379]'
-                        : 'bg-[#150B0A] border-[#381B19] text-rose-200 hover:border-[#D68379]'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Technical Capability / Scope */}
-            <div className="space-y-2">
-              <label className="text-xs font-display uppercase font-semibold text-rose-200">
-                {t('contact_input_role')} *
-              </label>
-              <select
-                name="projectType"
-                value={formData.projectType}
-                onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl bg-[#150B0A] border border-[#381B19] focus:outline-none focus:border-[#D68379] text-sm text-[#fff8f0] font-sans"
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="px-7 py-3 rounded-full bg-[#629F96] hover:bg-[#4E8A81] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
               >
-                {projectTypeOptions.map((opt) => (
-                  <option key={opt.value} value={opt.value} className="bg-[#150B0A] text-[#fff8f0]">
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* Message Textarea */}
-            <div className="space-y-2">
-              <label className="text-xs font-display uppercase font-semibold text-rose-200">
-                {t('contact_input_message')} *
-              </label>
-              <textarea
-                name="message"
-                rows={4}
-                value={formData.message}
-                onChange={handleChange}
-                placeholder={
-                  language === 'ar'
-                    ? 'شارك تفاصيل متطلبات الوظيفة، نطاق العمل، أو سياسة العمل عن بعد...'
-                    : language === 'fr'
-                    ? 'Partagez les détails de votre offre d’emploi, vos besoins en design/dév...'
-                    : 'Share details regarding your full-time job opening, Graphic Design & Development scope, remote/hybrid policy, or timeline...'
-                }
-                className={`w-full px-4 py-3 rounded-xl bg-[#150B0A] border ${
-                  errors.message ? 'border-red-500' : 'border-[#381B19]'
-                } focus:outline-none focus:border-[#D68379] text-sm text-[#fff8f0] font-sans`}
-              />
-              {errors.message && <span className="text-xs text-red-400 font-display">{errors.message}</span>}
-            </div>
-
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#B85C52] via-[#C8746B] to-[#D68379] text-[#fff8f0] font-display font-bold text-sm sm:text-base uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-110 transition-all shadow-xl shadow-rose-950/60 disabled:opacity-50 cursor-pointer"
-              data-cursor="SUBMIT"
-            >
-              {isSubmitting ? (
-                <span>{t('contact_btn_sending')}</span>
-              ) : (
-                <>
-                  <span>{t('contact_btn_send')}</span>
-                  <Send className="w-4 h-4 rtl:-scale-x-100" />
-                </>
-              )}
-            </button>
-          </form>
+                {isSubmitting ? (
+                  <span>{t('contact_btn_sending')}</span>
+                ) : (
+                  <>
+                    <span>{t('contact_btn_send')}</span>
+                    <Send className="w-4 h-4 rtl:-scale-x-100" />
+                  </>
+                )}
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </section>

@@ -31,15 +31,7 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguageState] = useState<Language>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('portfolio-language') as Language | null;
-      if (saved && (saved === 'en' || saved === 'fr' || saved === 'ar')) {
-        return saved;
-      }
-    }
-    return 'en';
-  });
+  const [language, setLanguageState] = useState<Language>('fr');
 
   useEffect(() => {
     localStorage.setItem('portfolio-language', language);

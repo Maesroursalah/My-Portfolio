@@ -1,8 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import {
-  ArrowRight
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useLanguage } from './LanguageContext';
 import { onImageError } from '../lib/imgFallback';
 
@@ -19,129 +17,111 @@ export const MyWorksView: React.FC<MyWorksViewProps> = ({
   const { t } = useLanguage();
 
   return (
-    <div className="py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[75vh] flex flex-col justify-center space-y-10">
-      {/* ---------------- PAGE HEADER ---------------- */}
-      <div className="space-y-4 text-center md:text-left">
-        <h1 className="text-4xl sm:text-6xl font-serif font-bold text-[#fff8f0] tracking-tight">
+    <div className="py-7 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:min-h-[75vh] flex flex-col lg:justify-center space-y-6 sm:space-y-10">
+      {/* Page Header */}
+      <div className="space-y-2 text-left rtl:text-right">
+        <h1 className="text-2xl sm:text-5xl font-bold text-[#182026] tracking-tight">
           {t('works_select_title')}
         </h1>
 
-        <p className="text-rose-200/80 font-sans text-base sm:text-lg max-w-3xl font-light leading-relaxed">
+        <p className="text-[#55626B] font-sans text-sm sm:text-lg max-w-3xl leading-relaxed">
           {t('works_select_subtitle')}
         </p>
       </div>
 
-      {/* ---------------- TWO DISCIPLINE CHOICE CARDS / BIG BUTTONS ---------------- */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:gap-8 pt-2 sm:pt-4">
-        
-        {/* ========================================================================= */}
-        {/* CHOICE 1: GRAPHIC DESIGN BUTTON CARD                                     */}
-        {/* ========================================================================= */}
+      {/* Two Discipline Choice Cards — Side-by-Side on Mobile & Desktop */}
+      <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:gap-8">
+        {/* Choice 1: Graphic Design */}
         <motion.button
           type="button"
           onClick={onSelectGraphicDesign}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          whileHover={{ y: -6 }}
+          transition={{ duration: 0.3 }}
+          whileHover={{ y: -4 }}
           whileTap={{ scale: 0.99 }}
-          className="group relative text-left w-full rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#220E0D] to-[#150B0A] border sm:border-2 border-[#522521] hover:border-[#D68379] p-3.5 sm:p-6 lg:p-8 space-y-3 sm:space-y-6 transition-all duration-300 shadow-xl sm:shadow-2xl hover:shadow-[0_20px_50px_rgba(214,131,121,0.15)] flex flex-col justify-between cursor-pointer overflow-hidden"
-          data-cursor="GRAPHIC DESIGN"
+          className="group relative text-left rtl:text-right w-full rounded-2xl sm:rounded-3xl bg-white border border-[#E3ECEA] hover:border-[#629F96] p-2.5 sm:p-7 space-y-2.5 sm:space-y-5 transition-all duration-300 shadow-[0_6px_28px_rgba(24,32,38,0.04)] hover:shadow-[0_16px_36px_rgba(98,159,150,0.14)] flex flex-col justify-between cursor-pointer overflow-hidden"
         >
-          {/* Subtle Ambient Glow */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#D68379]/10 rounded-full blur-3xl pointer-events-none group-hover:bg-[#D68379]/20 transition-all duration-500" />
-
-          {/* Top Visual Collage Section */}
-          <div className="space-y-3 sm:space-y-5 relative z-10">
-            {/* Visual Container */}
-            <div className="relative aspect-[4/3] sm:aspect-[16/9] rounded-xl sm:rounded-2xl overflow-hidden bg-[#1B0C0B] border border-[#572A26] group-hover:border-[#D68379]/50 transition-colors">
+          <div className="space-y-2.5 sm:space-y-4 relative z-10 w-full">
+            <div className="relative aspect-[4/3] sm:aspect-[16/10] rounded-xl sm:rounded-2xl overflow-hidden bg-[#F2F8F7] border border-[#E3ECEA]">
               <img
-                src="https://cdn.jsdelivr.net/gh/Maesroursalah/portfolio@main/2.png"
-                alt="Graphic Design Portfolio Preview"
+                src="https://maesroursalah.github.io/portfolio/works/Gemini_Generated_Image_7786e2113e2ed304.jpeg"
+                alt="Aperçu du Portfolio Design Graphique"
                 referrerPolicy="no-referrer"
                 onError={onImageError}
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-80 group-hover:opacity-100"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#150B0A]/80 via-transparent to-transparent" />
             </div>
 
-            {/* Content & Copy */}
-            <div className="space-y-1.5 sm:space-y-2.5">
-              <h2 className="text-sm sm:text-2xl lg:text-3xl font-serif font-bold text-[#fff8f0] group-hover:text-[#D68379] transition-colors leading-tight">
+            <div className="space-y-1 sm:space-y-2 px-0.5 sm:px-0">
+              <h2 className="text-[13px] leading-snug sm:text-2xl font-bold text-[#182026] group-hover:text-[#629F96] transition-colors">
                 {t('works_choice_graphic_title')}
               </h2>
 
-              <p className="text-xs sm:text-base text-rose-200/80 font-sans leading-relaxed line-clamp-3 sm:line-clamp-none">
+              <p className="text-[11px] leading-snug sm:text-base text-[#55626B] font-sans sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
                 {t('works_choice_graphic_desc')}
               </p>
             </div>
           </div>
 
-          {/* Action Button Strip */}
-          <div className="pt-2.5 sm:pt-4 border-t border-[#381B19] flex items-center justify-end relative z-10">
-            <div className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-5 sm:py-2.5 rounded-full bg-gradient-to-r from-[#B85C52] to-[#D68379] text-[#fff8f0] font-display font-bold text-[10px] sm:text-xs uppercase tracking-wider shadow-lg shadow-rose-950/60 group-hover:brightness-110 transition-all text-center">
+          <div className="pt-2.5 sm:pt-4 border-t border-[#EEF4F3] flex items-center justify-between gap-2 sm:gap-3 w-full relative z-10">
+            <span className="hidden sm:inline text-xs font-medium text-[#7A8790] truncate">
+              {t('works_choice_graphic_tag')}
+            </span>
+            <span className="w-full sm:w-auto justify-center inline-flex items-center gap-1.5 sm:gap-2 min-h-[38px] sm:min-h-[40px] px-3 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#629F96] group-hover:bg-[#4E8A81] text-white font-semibold text-[11px] sm:text-xs transition-colors shadow-sm whitespace-nowrap shrink-0">
               <span>{t('works_choice_graphic_btn')}</span>
-              <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 group-hover:translate-x-1 transition-transform shrink-0" />
-            </div>
+              <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 group-hover:translate-x-0.5 transition-transform rtl:rotate-180" />
+            </span>
           </div>
         </motion.button>
 
-        {/* ========================================================================= */}
-        {/* CHOICE 2: WEB DEVELOPMENT BUTTON CARD                                    */}
-        {/* ========================================================================= */}
+        {/* Choice 2: Web Development */}
         <motion.button
           type="button"
           onClick={onSelectWebDev}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.1 }}
-          whileHover={{ y: -6 }}
+          transition={{ duration: 0.3, delay: 0.06 }}
+          whileHover={{ y: -4 }}
           whileTap={{ scale: 0.99 }}
-          className="group relative text-left w-full rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#220E0D] to-[#150B0A] border sm:border-2 border-[#522521] hover:border-[#D68379] p-3.5 sm:p-6 lg:p-8 space-y-3 sm:space-y-6 transition-all duration-300 shadow-xl sm:shadow-2xl hover:shadow-[0_20px_50px_rgba(214,131,121,0.15)] flex flex-col justify-between cursor-pointer overflow-hidden"
-          data-cursor="WEB DEVELOPMENT"
+          className="group relative text-left rtl:text-right w-full rounded-2xl sm:rounded-3xl bg-white border border-[#E3ECEA] hover:border-[#629F96] p-2.5 sm:p-7 space-y-2.5 sm:space-y-5 transition-all duration-300 shadow-[0_6px_28px_rgba(24,32,38,0.04)] hover:shadow-[0_16px_36px_rgba(98,159,150,0.14)] flex flex-col justify-between cursor-pointer overflow-hidden"
         >
-          {/* Subtle Ambient Glow */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#B85C52]/10 rounded-full blur-3xl pointer-events-none group-hover:bg-[#B85C52]/20 transition-all duration-500" />
-
-          {/* Top Visual Code / UI Section */}
-          <div className="space-y-3 sm:space-y-5 relative z-10">
-            {/* Visual Container */}
-            <div className="relative aspect-[4/3] sm:aspect-[16/9] rounded-xl sm:rounded-2xl overflow-hidden bg-[#1B0C0B] border border-[#572A26] group-hover:border-[#D68379]/50 transition-colors">
+          <div className="space-y-2.5 sm:space-y-4 relative z-10 w-full">
+            <div className="relative aspect-[4/3] sm:aspect-[16/10] rounded-xl sm:rounded-2xl overflow-hidden bg-[#F2F8F7] border border-[#E3ECEA]">
               <img
-                src="https://cdn.jsdelivr.net/gh/Maesroursalah/portfolio@main/1.png"
-                alt="Web Development Code & Showcase Preview"
+                src="https://maesroursalah.github.io/portfolio/works/Gemini_Generated_Image_b2126d79f7a94ced.jpeg"
+                alt="Aperçu Développement Web & Applications"
                 referrerPolicy="no-referrer"
                 onError={onImageError}
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-80 group-hover:opacity-100"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#150B0A]/80 via-transparent to-transparent" />
             </div>
 
-            {/* Content & Copy */}
-            <div className="space-y-1.5 sm:space-y-2.5">
-              <h2 className="text-sm sm:text-2xl lg:text-3xl font-serif font-bold text-[#fff8f0] group-hover:text-[#D68379] transition-colors leading-tight">
+            <div className="space-y-1 sm:space-y-2 px-0.5 sm:px-0">
+              <h2 className="text-[13px] leading-snug sm:text-2xl font-bold text-[#182026] group-hover:text-[#629F96] transition-colors">
                 {t('works_choice_web_title')}
               </h2>
 
-              <p className="text-xs sm:text-base text-rose-200/80 font-sans leading-relaxed line-clamp-3 sm:line-clamp-none">
+              <p className="text-[11px] leading-snug sm:text-base text-[#55626B] font-sans sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
                 {t('works_choice_web_desc')}
               </p>
             </div>
           </div>
 
-          {/* Action Button Strip */}
-          <div className="pt-2.5 sm:pt-4 border-t border-[#381B19] flex items-center justify-end relative z-10">
-            <div className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-5 sm:py-2.5 rounded-full bg-gradient-to-r from-[#B85C52] to-[#D68379] text-[#fff8f0] font-display font-bold text-[10px] sm:text-xs uppercase tracking-wider shadow-lg shadow-rose-950/60 group-hover:brightness-110 transition-all text-center">
+          <div className="pt-2.5 sm:pt-4 border-t border-[#EEF4F3] flex items-center justify-between gap-2 sm:gap-3 w-full relative z-10">
+            <span className="hidden sm:inline text-xs font-medium text-[#7A8790] truncate">
+              {t('works_choice_web_tag')}
+            </span>
+            <span className="w-full sm:w-auto justify-center inline-flex items-center gap-1.5 sm:gap-2 min-h-[38px] sm:min-h-[40px] px-3 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#629F96] group-hover:bg-[#4E8A81] text-white font-semibold text-[11px] sm:text-xs transition-colors shadow-sm whitespace-nowrap shrink-0">
               <span>{t('works_choice_web_btn')}</span>
-              <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 group-hover:translate-x-1 transition-transform shrink-0" />
-            </div>
+              <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 group-hover:translate-x-0.5 transition-transform rtl:rotate-180" />
+            </span>
           </div>
         </motion.button>
-
       </div>
     </div>
   );

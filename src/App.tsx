@@ -9,6 +9,7 @@ import { CanvasBackground } from './components/CanvasBackground';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Marquee } from './components/Marquee';
+import { SelectedWork } from './components/SelectedWork';
 import { WorkView } from './components/WorkView';
 import { MyWorksView } from './components/MyWorksView';
 import { GraphicDesignView } from './components/GraphicDesignView';
@@ -18,17 +19,15 @@ import { BlackHoleGalleryView } from './components/BlackHoleGalleryView';
 import { MomentoAdsGalleryView } from './components/MomentoAdsGalleryView';
 import { ZaphyreAdsGalleryView } from './components/ZaphyreAdsGalleryView';
 import { NixxMenuGalleryView } from './components/NixxMenuGalleryView';
+import { HabillageMotobikesGalleryView } from './components/HabillageMotobikesGalleryView';
 import { Services } from './components/Services';
 import { About } from './components/About';
-import { SkillsStats } from './components/SkillsStats';
-import { Testimonials } from './components/Testimonials';
 import { Process } from './components/Process';
 import { Footer } from './components/Footer';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { CaseStudyView } from './components/CaseStudyView';
 import { CaseStudy } from './types';
-import { CASE_STUDIES, PERSONAL_INFO } from './data/portfolioData';
-import { ArrowRight, ArrowLeft, Sparkles, FolderGit2, ShieldCheck, Briefcase, FileText, CheckCircle2 } from 'lucide-react';
+import { CASE_STUDIES } from './data/portfolioData';
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -41,89 +40,84 @@ export default function App() {
   const [activePage, setActivePage] = useState<string>(() => {
     const hash = window.location.hash.replace('#/', '').replace('#', '');
     if (hash === 'my-works') return 'work';
-    return ['home', 'work', 'my-works', 'web-dev', 'graphic-design', 'ozonexpress', 'belive', 'black-hole', 'momento-ads', 'zaphyre-ads', 'nixx-menu', 'services', 'about', 'skills', 'process', 'case-study'].includes(hash)
+    return ['home', 'work', 'my-works', 'web-dev', 'graphic-design', 'ozonexpress', 'belive', 'black-hole', 'momento-ads', 'zaphyre-ads', 'nixx-menu', 'habillage-motobikes', 'services', 'about', 'process', 'case-study'].includes(hash)
       ? hash
       : 'home';
   });
+
+  const activePageRef = React.useRef<string>(activePage);
+  activePageRef.current = activePage;
+
+  const transitionTimersRef = React.useRef<number[]>([]);
+  const lenisRef = React.useRef<Lenis | null>(null);
+
+  const clearTransitionTimers = () => {
+    transitionTimersRef.current.forEach((id) => window.clearTimeout(id));
+    transitionTimersRef.current = [];
+  };
 
   // Handle hash changes for browser Back/Forward navigation
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#/', '').replace('#', '');
       let target = 'home';
-      if (hash === 'about') {
-        setActivePage('home');
-        setTimeout(() => {
-          const el = document.querySelector('#about');
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }, 150);
-        return;
-      } else if (hash === 'my-works') {
+      if (hash === 'my-works') {
         target = 'work';
-      } else if (['home', 'work', 'web-dev', 'graphic-design', 'ozonexpress', 'belive', 'black-hole', 'momento-ads', 'zaphyre-ads', 'nixx-menu', 'services', 'skills', 'process', 'case-study'].includes(hash)) {
+      } else if (['home', 'work', 'web-dev', 'graphic-design', 'ozonexpress', 'belive', 'black-hole', 'momento-ads', 'zaphyre-ads', 'nixx-menu', 'habillage-motobikes', 'services', 'about', 'process', 'case-study'].includes(hash)) {
         target = hash;
       }
 
+      if (target === activePageRef.current) return;
+
+      clearTransitionTimers();
       setTransitionTarget(target);
       setIsTransitioning(true);
-      setTimeout(() => {
+      const t1 = window.setTimeout(() => {
         setActivePage(target);
         if (lenisRef.current) {
           lenisRef.current.scrollTo(0, { immediate: true });
         }
         window.scrollTo({ top: 0, behavior: 'auto' });
       }, 160);
-      setTimeout(() => {
+      const t2 = window.setTimeout(() => {
         setIsTransitioning(false);
       }, 550);
+      transitionTimersRef.current = [t1, t2];
     };
 
-    // Check initial hash on mount
-    if (window.location.hash.includes('about')) {
-      handleHashChange();
-    }
-
     window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+      clearTransitionTimers();
+    };
   }, []);
 
-  // Ref to Lenis instance for programmatic instant scrolling
-  const lenisRef = React.useRef<Lenis | null>(null);
-
-  // Page change handler that triggers the coding glitch transition
+  // Page change handler that triggers clean page transition
   const handlePageChange = (page: string) => {
-    if (page === activePage && page !== 'about') return;
+    if (page === activePageRef.current) return;
 
-    if (page === 'about') {
-      setActivePage('home');
-      window.location.hash = '#about';
-      setTimeout(() => {
-        const el = document.querySelector('#about');
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100);
-      return;
-    }
-
-    // Trigger Coding / Cyberpunk Glitch Transition
+    clearTransitionTimers();
     setTransitionTarget(page);
     setIsTransitioning(true);
 
-    // Switch page after brief initial matrix burst
-    setTimeout(() => {
+    const t1 = window.setTimeout(() => {
+      activePageRef.current = page;
       setActivePage(page);
-      window.location.hash = page === 'home' ? '' : `#${page}`;
+      const nextHash = page === 'home' ? '' : `#${page}`;
+      if (window.location.hash !== nextHash) {
+        window.location.hash = nextHash;
+      }
       if (lenisRef.current) {
         lenisRef.current.scrollTo(0, { immediate: true });
       }
       window.scrollTo({ top: 0, behavior: 'auto' });
     }, 180);
 
-    // Hide transition overlay smoothly
-    setTimeout(() => {
+    const t2 = window.setTimeout(() => {
       setIsTransitioning(false);
     }, 550);
+
+    transitionTimersRef.current = [t1, t2];
   };
 
   const handleSelectCaseStudy = (cs: CaseStudy) => {
@@ -145,14 +139,16 @@ export default function App() {
 
     lenisRef.current = lenis;
 
+    let rafId = 0;
     function raf(time: number) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
 
-    requestAnimationFrame(raf);
+    rafId = requestAnimationFrame(raf);
 
     return () => {
+      cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;
     };
@@ -161,17 +157,17 @@ export default function App() {
   return (
     <ThemeProvider>
       <LanguageProvider>
-        <div className="relative min-h-screen bg-[#150B0A] dark:bg-[#150B0A] text-[#fff8f0] font-sans selection:bg-[#D68379] selection:text-[#ffffff] transition-colors duration-300 overflow-x-hidden">
+        <div className="relative min-h-screen bg-[#FFFFFF] text-[#182026] font-sans selection:bg-[#629F96] selection:text-white transition-colors duration-300 overflow-x-hidden">
         {/* Preloader Counter */}
         {loading && <Preloader onComplete={() => setLoading(false)} />}
 
-        {/* Coding & Matrix Page Transition Overlay */}
+        {/* Clean Page Transition Veil */}
         <CodeTransitionOverlay
           isTransitioning={isTransitioning}
           targetPageName={transitionTarget}
         />
 
-        {/* Canvas Background Interactive Mesh */}
+        {/* Canvas Background Ambient Wash */}
         <CanvasBackground />
 
         {/* Fixed Navigation Bar synced with active page */}
@@ -183,19 +179,23 @@ export default function App() {
         />
 
         {/* Multi-Page Views Container */}
-        <main className="relative z-10 pt-20">
+        <main className="relative z-10 pt-14 lg:pt-[72px]">
           <AnimatePresence mode="wait">
             {/* ----------------- PAGE 1: HOME OVERVIEW ----------------- */}
             {activePage === 'home' && (
               <motion.div
                 key="home"
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.3 }}
-                className="space-y-16"
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.25 }}
               >
                 <Hero onNavigate={(page) => handlePageChange(page)} />
+                <Marquee />
+                <SelectedWork
+                  onSelectCaseStudy={handleSelectCaseStudy}
+                  onViewAll={() => handlePageChange('work')}
+                />
               </motion.div>
             )}
 
@@ -338,6 +338,21 @@ export default function App() {
               </motion.div>
             )}
 
+            {/* ----------------- PAGE: HABILLAGE MOTOBIKES GALLERY ----------------- */}
+            {activePage === 'habillage-motobikes' && (
+              <motion.div
+                key="habillage-motobikes"
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.3 }}
+              >
+                <HabillageMotobikesGalleryView
+                  onBack={() => handlePageChange('graphic-design')}
+                />
+              </motion.div>
+            )}
+
             {/* ----------------- PAGE 3: SERVICES & CAPABILITIES ----------------- */}
             {activePage === 'services' && (
               <motion.div
@@ -347,7 +362,7 @@ export default function App() {
                 exit={{ opacity: 0, y: -15 }}
                 transition={{ duration: 0.3 }}
               >
-                <Services />
+                <Services onDiscuss={() => handlePageChange('about')} />
               </motion.div>
             )}
 
@@ -364,20 +379,7 @@ export default function App() {
               </motion.div>
             )}
 
-            {/* ----------------- PAGE 5: SKILL MATRIX & TOOL STACK ----------------- */}
-            {activePage === 'skills' && (
-              <motion.div
-                key="skills"
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.3 }}
-              >
-                <SkillsStats />
-              </motion.div>
-            )}
-
-            {/* ----------------- PAGE 6: DELIVERY PROCESS ----------------- */}
+            {/* ----------------- PAGE 5: DELIVERY PROCESS ----------------- */}
             {activePage === 'process' && (
               <motion.div
                 key="process"
@@ -409,7 +411,7 @@ export default function App() {
         </main>
 
         {/* Footer with Page Navigation Directory */}
-        <div className={isMenuOpen ? '' : 'pb-16 lg:pb-0'}>
+        <div className={isMenuOpen ? '' : 'pb-14 lg:pb-0'}>
           <Footer onNavigate={handlePageChange} />
         </div>
 

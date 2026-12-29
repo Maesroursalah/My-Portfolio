@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { 
-  Palette, 
-  Code, 
-  Zap, 
-  Smartphone, 
+import {
+  Palette,
+  Code,
+  Zap,
+  Smartphone,
   MessageCircle,
   Mail,
-  Copy, 
-  Check, 
-  ArrowUpRight, 
+  Copy,
+  Check,
+  ArrowUpRight,
   Compass,
   FileCode2,
   Wrench,
@@ -29,75 +29,74 @@ export const About: React.FC = () => {
   };
 
   return (
-    <section id="about" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 z-10 relative">
+    <section id="about" className="py-8 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-14 z-10 relative">
       {/* Section Header */}
-      <div className="border-b border-[#572A26] pb-8">
-        <h2 className="text-4xl sm:text-6xl lg:text-7xl font-serif font-bold tracking-tight text-[#fff8f0]">
+      <div className="border-b border-[#E3ECEA] pb-4 sm:pb-6">
+        <h2 className="text-2xl sm:text-5xl font-bold tracking-tight text-[#182026]">
           {t('about_title')}
         </h2>
       </div>
 
       {/* Hero Narrative & Introduction Card */}
-      <motion.div 
-        initial={{ opacity: 0, y: 30 }}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch"
+        transition={{ duration: 0.45 }}
+        className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch"
       >
         {/* Main Intro Hero Box */}
-        <div className="lg:col-span-12 p-8 sm:p-12 rounded-3xl bg-[#251110] border border-[#572A26] shadow-2xl relative overflow-hidden flex flex-col justify-between space-y-8">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#D68379]/5 rounded-full blur-3xl pointer-events-none" />
-          
-          <div className="space-y-6 relative z-10">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="text-xs font-mono px-3 py-1 rounded-md bg-[#381B19] text-[#D68379] border border-[#572A26] font-semibold">
-                SALAH EDDINE MESROUR
-              </span>
-              <span className="text-xs font-mono text-rose-300/70">
-                {t('about_location')}
-              </span>
+        <div className="lg:col-span-12 p-5 sm:p-10 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#EDF6F5] via-[#F6FBFA] to-white border border-[#DCECE9] shadow-[0_6px_28px_rgba(24,32,38,0.04)] flex flex-col justify-between space-y-5 sm:space-y-6">
+          <div className="space-y-3 sm:space-y-4">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#629F96]">
+              <span>SALAH EDDINE MESROUR</span>
+              <span aria-hidden="true" className="text-[#B8CECA]">·</span>
+              <span className="text-[#64717A]">{t('about_location')}</span>
             </div>
 
-            <h3 className="text-2xl sm:text-3xl md:text-5xl font-serif font-bold text-[#fff8f0] leading-tight">
-              {t('about_greeting_prefix')} <span className="text-[#D68379]">{t('about_greeting_name')}</span>.
+            <h3 className="text-xl sm:text-4xl font-bold text-[#182026] leading-tight tracking-tight">
+              {t('about_greeting_prefix')} <span className="text-[#629F96]">{t('about_greeting_name')}</span>.
             </h3>
 
-            <p className="text-lg sm:text-2xl font-sans text-rose-100 font-normal leading-relaxed border-l-2 rtl:border-l-0 rtl:border-r-2 border-[#D68379] pl-6 rtl:pl-0 rtl:pr-6 italic max-w-4xl">
+            <p className="text-sm sm:text-xl text-[#3A464E] leading-relaxed max-w-4xl">
               {t('about_quote')}
             </p>
           </div>
 
-          <div className="pt-6 border-t border-[#381B19] flex flex-wrap gap-6 text-sm font-display text-rose-200/80">
+          <div className="pt-4 sm:pt-5 border-t border-[#DCECE9] flex flex-wrap gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-[#55626B]">
             <div className="flex items-center gap-2">
-              <Compass className="w-4 h-4 text-[#D68379]" />
+              <Compass className="w-4 h-4 text-[#629F96] shrink-0" />
               <span>{t('about_tag_brand')}</span>
             </div>
             <div className="flex items-center gap-2">
-              <FileCode2 className="w-4 h-4 text-[#D68379]" />
+              <FileCode2 className="w-4 h-4 text-[#629F96] shrink-0" />
               <span>{t('about_tag_web')}</span>
             </div>
           </div>
         </div>
 
         {/* Narrative & Approach Side Boxes */}
-        <div className="lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-7 rounded-3xl bg-[#1D0D0C] border border-[#572A26] space-y-3 shadow-xl">
-            <div className="flex items-center gap-2 text-[#D68379] font-display text-xs font-bold uppercase tracking-wider">
-              <Lightbulb className="w-4 h-4" />
+        <div className="lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          <div className="p-5 sm:p-7 rounded-2xl bg-white border border-[#E3ECEA] space-y-2.5 sm:space-y-3 shadow-[0_4px_20px_rgba(24,32,38,0.03)]">
+            <div className="flex items-center gap-2.5 text-[#629F96] text-xs font-bold uppercase tracking-wider">
+              <div className="p-2 rounded-lg bg-[#EDF6F5]">
+                <Lightbulb className="w-4 h-4" />
+              </div>
               <span>{t('about_bespoke_title')}</span>
             </div>
-            <p className="text-sm sm:text-base font-sans text-rose-200/90 leading-relaxed font-light">
+            <p className="text-sm sm:text-base text-[#55626B] leading-relaxed">
               {t('about_bespoke_desc')}
             </p>
           </div>
 
-          <div className="p-7 rounded-3xl bg-[#1D0D0C] border border-[#572A26] space-y-3 shadow-xl">
-            <div className="flex items-center gap-2 text-[#D68379] font-display text-xs font-bold uppercase tracking-wider">
-              <Compass className="w-4 h-4" />
+          <div className="p-5 sm:p-7 rounded-2xl bg-white border border-[#E3ECEA] space-y-2.5 sm:space-y-3 shadow-[0_4px_20px_rgba(24,32,38,0.03)]">
+            <div className="flex items-center gap-2.5 text-[#629F96] text-xs font-bold uppercase tracking-wider">
+              <div className="p-2 rounded-lg bg-[#EDF6F5]">
+                <Compass className="w-4 h-4" />
+              </div>
               <span>{t('about_structural_title')}</span>
             </div>
-            <p className="text-sm sm:text-base font-sans text-rose-200/90 leading-relaxed font-light">
+            <p className="text-sm sm:text-base text-[#55626B] leading-relaxed">
               {t('about_structural_desc')}
             </p>
           </div>
@@ -105,86 +104,81 @@ export const About: React.FC = () => {
       </motion.div>
 
       {/* Core Skills & Technologies Showcase */}
-      <div className="space-y-8 pt-6">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2 text-xs font-display text-[#D68379] font-bold uppercase tracking-widest">
+      <div className="space-y-5 sm:space-y-8 pt-2 sm:pt-4">
+        <div className="space-y-1.5 sm:space-y-2">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#629F96] uppercase tracking-wider">
             <Wrench className="w-4 h-4" />
             <span>{t('about_toolkit_kicker')}</span>
           </div>
-          <h3 className="text-3xl sm:text-4xl font-serif font-bold text-[#fff8f0]">
+          <h3 className="text-xl sm:text-3xl font-bold text-[#182026] tracking-tight">
             {t('about_toolkit_title')}
           </h3>
-          <p className="text-rose-200/80 font-sans text-sm sm:text-base max-w-3xl font-light">
+          <p className="text-[#55626B] text-sm sm:text-base max-w-3xl">
             {t('about_toolkit_desc')}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8">
           {/* Brand Identity & Design */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="p-7 sm:p-8 rounded-3xl bg-[#251110] border border-[#572A26] space-y-6 shadow-2xl relative overflow-hidden group hover:border-[#D68379]/70 transition-all duration-300"
+            transition={{ duration: 0.4 }}
+            className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-[#E3ECEA] hover:border-[#629F96] space-y-4 sm:space-y-6 shadow-[0_4px_24px_rgba(24,32,38,0.03)] transition-colors"
           >
-            <div className="flex items-center justify-between border-b border-[#381B19] pb-4">
-              <div className="flex items-center gap-3">
-                <div className="p-3 rounded-2xl bg-[#381B19] text-[#D68379] border border-[#572A26]">
-                  <Palette className="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 className="text-xl font-serif font-bold text-[#fff8f0]">
-                    {t('about_design_toolkit_title')}
-                  </h4>
-                  <span className="text-xs font-mono text-rose-300/60 block">{t('about_design_toolkit_sub')}</span>
-                </div>
+            <div className="flex items-center gap-3 border-b border-[#EEF4F3] pb-3.5 sm:pb-4">
+              <div className="p-2.5 sm:p-3 rounded-xl bg-[#EDF6F5] text-[#629F96] border border-[#DCECE9]">
+                <Palette className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-lg sm:text-xl font-bold text-[#182026]">
+                  {t('about_design_toolkit_title')}
+                </h4>
+                <span className="text-xs text-[#7A8790] font-medium block">{t('about_design_toolkit_sub')}</span>
               </div>
             </div>
 
-            <div className="space-y-4">
-              {/* Tool 1 */}
-              <div className="p-4 rounded-2xl bg-[#1D0D0C] border border-[#381B19] space-y-1.5 hover:border-[#572A26] transition-colors">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-display font-bold text-[#D68379] uppercase tracking-wider">
-                    Vector & Identity Design
+            <div className="space-y-2.5 sm:space-y-3.5">
+              <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-[#F8FBFA] border border-[#E3ECEA] space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-[#629F96]">
+                    Design Vectoriel &amp; Identité
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#381B19] text-rose-200">
-                    ADOBE ILLUSTRATOR
+                  <span className="text-[11px] font-medium text-[#7A8790]">
+                    Adobe Illustrator
                   </span>
                 </div>
-                <p className="text-sm font-sans text-[#fff8f0] font-normal">
-                  Logos, Graphic Charters, Brand Guidelines & Vector Assets
+                <p className="text-xs sm:text-sm text-[#182026]">
+                  Logos, Chartes Graphiques, Directives de Marque &amp; Actifs Vectoriels
                 </p>
               </div>
 
-              {/* Tool 2 */}
-              <div className="p-4 rounded-2xl bg-[#1D0D0C] border border-[#381B19] space-y-1.5 hover:border-[#572A26] transition-colors">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-display font-bold text-[#D68379] uppercase tracking-wider">
-                    Visual Assets & Compositing
+              <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-[#F8FBFA] border border-[#E3ECEA] space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-[#629F96]">
+                    Visuels &amp; Compositing
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#381B19] text-rose-200">
-                    ADOBE PHOTOSHOP
+                  <span className="text-[11px] font-medium text-[#7A8790]">
+                    Adobe Photoshop
                   </span>
                 </div>
-                <p className="text-sm font-sans text-[#fff8f0] font-normal">
-                  Image Editing, Visual Concepts & Digital Compositing
+                <p className="text-xs sm:text-sm text-[#182026]">
+                  Retouche d&apos;Images, Concepts Visuels &amp; Compositing Digital
                 </p>
               </div>
 
-              {/* Tool 3 */}
-              <div className="p-4 rounded-2xl bg-[#1D0D0C] border border-[#381B19] space-y-1.5 hover:border-[#572A26] transition-colors">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-display font-bold text-[#D68379] uppercase tracking-wider">
-                    UI/UX Prototyping
+              <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-[#F8FBFA] border border-[#E3ECEA] space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-[#629F96]">
+                    Prototypage UI/UX
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#381B19] text-rose-200">
-                    FIGMA
+                  <span className="text-[11px] font-medium text-[#7A8790]">
+                    Figma
                   </span>
                 </div>
-                <p className="text-sm font-sans text-[#fff8f0] font-normal">
-                  Interface Layouts, Wireframing & Design Systems
+                <p className="text-xs sm:text-sm text-[#182026]">
+                  Maquettes d&apos;Interfaces, Wireframing &amp; Design Systems
                 </p>
               </div>
             </div>
@@ -192,68 +186,63 @@ export const About: React.FC = () => {
 
           {/* Web Development & Architecture */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="p-7 sm:p-8 rounded-3xl bg-[#251110] border border-[#572A26] space-y-6 shadow-2xl relative overflow-hidden group hover:border-[#D68379]/70 transition-all duration-300"
+            transition={{ duration: 0.4, delay: 0.05 }}
+            className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-[#E3ECEA] hover:border-[#629F96] space-y-4 sm:space-y-6 shadow-[0_4px_24px_rgba(24,32,38,0.03)] transition-colors"
           >
-            <div className="flex items-center justify-between border-b border-[#381B19] pb-4">
-              <div className="flex items-center gap-3">
-                <div className="p-3 rounded-2xl bg-[#381B19] text-[#D68379] border border-[#572A26]">
-                  <Code className="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 className="text-xl font-serif font-bold text-[#fff8f0]">
-                    {t('about_dev_toolkit_title')}
-                  </h4>
-                  <span className="text-xs font-mono text-rose-300/60 block">{t('about_dev_toolkit_sub')}</span>
-                </div>
+            <div className="flex items-center gap-3 border-b border-[#EEF4F3] pb-3.5 sm:pb-4">
+              <div className="p-2.5 sm:p-3 rounded-xl bg-[#EDF6F5] text-[#629F96] border border-[#DCECE9]">
+                <Code className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-lg sm:text-xl font-bold text-[#182026]">
+                  {t('about_dev_toolkit_title')}
+                </h4>
+                <span className="text-xs text-[#7A8790] font-medium block">{t('about_dev_toolkit_sub')}</span>
               </div>
             </div>
 
-            <div className="space-y-4">
-              {/* Stack 1 */}
-              <div className="p-4 rounded-2xl bg-[#1D0D0C] border border-[#381B19] space-y-1.5 hover:border-[#572A26] transition-colors">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-display font-bold text-[#D68379] uppercase tracking-wider">
-                    Front-End Engineering
+            <div className="space-y-2.5 sm:space-y-3.5">
+              <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-[#F8FBFA] border border-[#E3ECEA] space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-[#629F96]">
+                    Ingénierie Front-End
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#381B19] text-rose-200">
-                    UI FRAMEWORKS
+                  <span className="text-[11px] font-medium text-[#7A8790]">
+                    Frameworks UI
                   </span>
                 </div>
-                <p className="text-sm font-sans text-[#fff8f0] font-normal">
-                  HTML5, CSS3, Modern JavaScript (ES6+), Tailwind CSS
+                <p className="text-xs sm:text-sm text-[#182026]">
+                  HTML5, CSS3, JavaScript Moderne (ES6+), Tailwind CSS
                 </p>
               </div>
 
-              {/* Stack 2 */}
-              <div className="p-4 rounded-2xl bg-[#1D0D0C] border border-[#381B19] space-y-1.5 hover:border-[#572A26] transition-colors">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-display font-bold text-[#D68379] uppercase tracking-wider">
-                    Back-End & Logic
+              <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-[#F8FBFA] border border-[#E3ECEA] space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-[#629F96]">
+                    Back-End &amp; Logique
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#381B19] text-rose-200">
-                    SERVER & APIS
+                  <span className="text-[11px] font-medium text-[#7A8790]">
+                    Serveur &amp; APIs
                   </span>
                 </div>
-                <p className="text-sm font-sans text-[#fff8f0] font-normal">
-                  Node.js, Custom JavaScript Architecture, API Integration
+                <p className="text-xs sm:text-sm text-[#182026]">
+                  Node.js, Architecture JavaScript Sur Mesure, Intégration d&apos;APIs
                 </p>
               </div>
 
-              {/* Stack 3 */}
-              <div className="p-4 rounded-2xl bg-[#1D0D0C] border border-[#381B19] space-y-1.5 hover:border-[#572A26] transition-colors">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-display font-bold text-[#D68379] uppercase tracking-wider">
-                    Environment & Version Control
+              <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-[#F8FBFA] border border-[#E3ECEA] space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-[#629F96]">
+                    Environnement &amp; Versionning
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#381B19] text-rose-200">
-                    DEV PIPELINE
+                  <span className="text-[11px] font-medium text-[#7A8790]">
+                    Pipeline Dev
                   </span>
                 </div>
-                <p className="text-sm font-sans text-[#fff8f0] font-normal">
+                <p className="text-xs sm:text-sm text-[#182026]">
                   VS Code, Git, GitHub
                 </p>
               </div>
@@ -262,126 +251,115 @@ export const About: React.FC = () => {
         </div>
       </div>
 
-      {/* My Philosophy Grid */}
-      <div className="space-y-8 pt-6 border-t border-[#572A26]">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2 text-xs font-display text-[#D68379] font-bold uppercase tracking-widest">
-            <Compass className="w-4 h-4" />
-            <span>{t('about_principles_title')}</span>
-          </div>
-          <h3 className="text-3xl sm:text-4xl font-serif font-bold text-[#fff8f0]">
+      {/* Philosophy Grid */}
+      <div className="space-y-8 pt-6 border-t border-[#E3ECEA]">
+        <div className="space-y-1.5">
+          <h3 className="text-2xl sm:text-3xl font-bold text-[#182026] tracking-tight">
             {t('about_principles_title')}
           </h3>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Card 1 */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-            className="p-7 rounded-3xl bg-[#251110] border border-[#572A26] hover:border-[#D68379] transition-all duration-300 space-y-4 shadow-xl flex flex-col justify-between group"
+            transition={{ duration: 0.35 }}
+            className="p-7 rounded-2xl bg-white border border-[#E3ECEA] hover:border-[#629F96] transition-all duration-300 space-y-4 shadow-[0_4px_20px_rgba(24,32,38,0.03)] flex flex-col justify-between group"
           >
             <div className="space-y-3">
-              <div className="p-3 rounded-2xl bg-[#381B19] text-[#D68379] border border-[#572A26] w-fit group-hover:scale-110 transition-transform">
-                <Zap className="w-6 h-6" />
+              <div className="p-3 rounded-xl bg-[#EDF6F5] text-[#629F96] border border-[#DCECE9] w-fit">
+                <Zap className="w-5 h-5" />
               </div>
-              <h4 className="text-xl font-serif font-bold text-[#fff8f0]">
+              <h4 className="text-xl font-bold text-[#182026]">
                 {t('about_perf_title')}
               </h4>
-              <p className="text-sm font-sans text-rose-200/80 leading-relaxed font-light">
+              <p className="text-sm text-[#55626B] leading-relaxed">
                 {t('about_perf_desc')}
               </p>
             </div>
-            <div className="pt-3 border-t border-[#381B19] text-xs font-mono text-[#D68379] uppercase tracking-wider">
-              LIGHTNING-FAST LOAD
+            <div className="pt-3 border-t border-[#EEF4F3] text-xs font-semibold text-[#629F96]">
+              Chargement Ultra-Rapide &amp; Fluide
             </div>
           </motion.div>
 
-          {/* Card 2 */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="p-7 rounded-3xl bg-[#251110] border border-[#572A26] hover:border-[#D68379] transition-all duration-300 space-y-4 shadow-xl flex flex-col justify-between group"
+            transition={{ duration: 0.35, delay: 0.08 }}
+            className="p-7 rounded-2xl bg-white border border-[#E3ECEA] hover:border-[#629F96] transition-all duration-300 space-y-4 shadow-[0_4px_20px_rgba(24,32,38,0.03)] flex flex-col justify-between group"
           >
             <div className="space-y-3">
-              <div className="p-3 rounded-2xl bg-[#381B19] text-[#D68379] border border-[#572A26] w-fit group-hover:scale-110 transition-transform">
-                <Smartphone className="w-6 h-6" />
+              <div className="p-3 rounded-xl bg-[#EDF6F5] text-[#629F96] border border-[#DCECE9] w-fit">
+                <Smartphone className="w-5 h-5" />
               </div>
-              <h4 className="text-xl font-serif font-bold text-[#fff8f0]">
+              <h4 className="text-xl font-bold text-[#182026]">
                 {t('about_responsive_title')}
               </h4>
-              <p className="text-sm font-sans text-rose-200/80 leading-relaxed font-light">
+              <p className="text-sm text-[#55626B] leading-relaxed">
                 {t('about_responsive_desc')}
               </p>
             </div>
-            <div className="pt-3 border-t border-[#381B19] text-xs font-mono text-[#D68379] uppercase tracking-wider">
-              PIXEL-PERFECT ON ALL DEVICES
+            <div className="pt-3 border-t border-[#EEF4F3] text-xs font-semibold text-[#629F96]">
+              Précision Pixel-Perfect sur Tous Écrans
             </div>
           </motion.div>
         </div>
       </div>
 
-      {/* Call to Action Box: Let's Build Something Meaningful */}
+      {/* Call to Action Box: Let's Build Something Amazing Together */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.98 }}
-        whileInView={{ opacity: 1, scale: 1 }}
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[#251110] via-[#1D0D0C] to-[#150B0A] border-2 border-[#572A26] shadow-2xl relative overflow-hidden space-y-8"
+        transition={{ duration: 0.4 }}
+        className="p-5 sm:p-12 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#EDF6F5] via-[#F4FAF9] to-[#FFFFFF] border border-[#DCECE9] shadow-[0_10px_36px_rgba(98,159,150,0.08)] space-y-5 sm:space-y-6"
       >
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#D68379]/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="max-w-3xl space-y-4 relative z-10">
-          <h3 className="text-3xl sm:text-5xl font-serif font-bold text-[#fff8f0] tracking-tight">
-            🚀 {t('contact_title')}
+        <div className="max-w-3xl space-y-2 sm:space-y-3">
+          <h3 className="text-xl sm:text-4xl font-bold text-[#182026] tracking-tight">
+            {t('contact_title')}
           </h3>
-          <p className="text-base sm:text-lg font-sans text-rose-200/90 font-light leading-relaxed">
+          <p className="text-sm sm:text-lg text-[#55626B] leading-relaxed">
             {t('contact_subtitle')}
           </p>
         </div>
 
-        {/* Contact CTA buttons */}
-        <div className="flex flex-wrap items-center gap-4 relative z-10 pt-2">
-          {/* WhatsApp Direct Chat Button */}
+        {/* Contact CTA buttons (Full-width stack on narrow mobile) */}
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
           <a
             href={PERSONAL_INFO.whatsapp}
             target="_blank"
             rel="noreferrer"
-            className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-display font-bold text-sm sm:text-base transition-all duration-300 shadow-xl shadow-emerald-950/50 flex items-center gap-2.5 group active:scale-95"
+            className="min-h-[46px] px-6 py-3 rounded-full bg-[#629F96] hover:bg-[#4E8A81] text-white font-semibold text-sm transition-all shadow-[0_6px_20px_rgba(98,159,150,0.28)] flex items-center justify-center gap-2 group"
           >
-            <MessageCircle className="w-5 h-5" />
+            <MessageCircle className="w-4 h-4 shrink-0" />
             <span>{t('chat_whatsapp')}</span>
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
           </a>
 
-          {/* Direct Gmail / Email Button */}
           <a
             href={`mailto:${PERSONAL_INFO.email}`}
-            className="px-6 py-3.5 rounded-2xl bg-[#381B19] hover:bg-[#572A26] border border-[#572A26] hover:border-[#D68379] text-[#fff8f0] font-display font-semibold text-sm sm:text-base transition-all duration-300 flex items-center gap-2.5 group shadow-lg"
+            className="min-h-[46px] px-5 sm:px-6 py-3 rounded-full bg-white hover:bg-[#F7FAF9] border border-[#DCE7E5] hover:border-[#629F96] text-[#182026] font-semibold text-sm transition-all flex items-center justify-center gap-2 group shadow-sm"
           >
-            <Mail className="w-4 h-4 text-[#D68379]" />
-            <span>{PERSONAL_INFO.email}</span>
-            <ArrowUpRight className="w-4 h-4 text-rose-300/60 group-hover:text-[#D68379] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+            <Mail className="w-4 h-4 text-[#629F96] shrink-0" />
+            <span className="truncate">{PERSONAL_INFO.email}</span>
           </a>
 
-          {/* Copy Email Button */}
           <button
+            type="button"
             onClick={handleCopyEmail}
-            className="px-4 py-3.5 rounded-2xl bg-[#251110] hover:bg-[#381B19] border border-[#572A26] hover:border-[#D68379] text-rose-200 font-display text-xs font-medium transition-all flex items-center gap-2 cursor-pointer active:scale-95"
-            title="Copy email to clipboard"
+            className="min-h-[44px] px-4 py-3 rounded-full bg-white hover:bg-[#EDF6F5] border border-[#DCE7E5] hover:border-[#629F96] text-[#55626B] font-medium text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+            title="Copier l'e-mail dans le presse-papiers"
           >
             {copiedEmail ? (
               <>
-                <Check className="w-4 h-4 text-emerald-400" />
-                <span className="text-emerald-400 font-bold">{t('email_copied')}</span>
+                <Check className="w-4 h-4 text-[#4E8A81]" />
+                <span className="text-[#4E8A81] font-semibold">{t('email_copied')}</span>
               </>
             ) : (
               <>
-                <Copy className="w-4 h-4 text-[#D68379]" />
+                <Copy className="w-4 h-4 text-[#629F96]" />
                 <span>{t('copy_email')}</span>
               </>
             )}

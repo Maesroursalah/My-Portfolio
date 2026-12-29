@@ -11,31 +11,17 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('portfolio-theme') as Theme | null;
-      if (saved && (saved === 'dark' || saved === 'light')) {
-        return saved;
-      }
-      return 'dark'; // Dark mode by default
-    }
-    return 'dark';
-  });
+  const [theme, setThemeState] = useState<Theme>('light');
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-      root.classList.remove('light');
-    } else {
-      root.classList.remove('dark');
-      root.classList.add('light');
-    }
-    localStorage.setItem('portfolio-theme', theme);
+    root.classList.remove('dark');
+    root.classList.add('light');
+    localStorage.setItem('portfolio-theme', 'light');
   }, [theme]);
 
   const toggleTheme = () => {
-    setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setThemeState('light');
   };
 
   const setTheme = (newTheme: Theme) => {

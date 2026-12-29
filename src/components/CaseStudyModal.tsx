@@ -36,32 +36,29 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ caseStudy, onClo
   return (
     <AnimatePresence>
       <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 md:p-6 overflow-y-auto">
-        {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-[#0F0706]/90 backdrop-blur-md"
+          className="fixed inset-0 bg-[#182026]/45 backdrop-blur-sm"
         />
 
-        {/* Modal Window Container */}
         <motion.div
-          initial={{ opacity: 0, y: 50, scale: 0.98 }}
+          initial={{ opacity: 0, y: 30, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 30, scale: 0.98 }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 w-full max-w-5xl h-full sm:h-[90vh] bg-[#150B0A] border border-[#572A26] sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden text-[#fff8f0]"
+          exit={{ opacity: 0, y: 20, scale: 0.98 }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="relative z-10 w-full max-w-5xl h-full sm:h-[90vh] bg-white border border-[#DCE7E5] sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden text-[#182026]"
         >
           {/* Modal Header */}
-          <div className="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-[#150B0A]/95 backdrop-blur-md border-b border-[#381B19]">
+          <div className="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-white/95 backdrop-blur-md border-b border-[#E3ECEA]">
             <button
               onClick={onClose}
-              className="group flex items-center gap-2 text-xs font-display font-bold text-rose-300/80 hover:text-[#D68379] transition-colors cursor-pointer"
-              data-cursor="BACK"
+              className="group flex items-center gap-2 text-xs font-semibold text-[#55626B] hover:text-[#629F96] transition-colors cursor-pointer"
             >
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform rtl:rotate-180" />
-              <span>{t('modal_close')}</span>
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform rtl:rotate-180" />
+              <span>{t('case_study_close')}</span>
             </button>
 
             <div className="flex items-center gap-3">
@@ -70,327 +67,115 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ caseStudy, onClo
                   href={caseStudy.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative group overflow-hidden px-4 py-1.5 rounded-full bg-gradient-to-r from-[#B85C52] via-[#C8746B] to-[#D68379] text-[#fff8f0] font-display font-bold text-xs flex items-center gap-2 transition-all duration-300 animate-pulse-glow hover:scale-105 active:scale-95 shadow-md cursor-pointer"
-                  data-cursor="VISIT"
+                  className="px-4 py-1.5 rounded-full bg-[#629F96] hover:bg-[#4E8A81] text-white font-semibold text-xs flex items-center gap-2 transition-colors shadow-sm"
                 >
-                  {/* Live Ping Dot */}
-                  <span className="relative flex h-2 w-2 shrink-0">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-90"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 shadow-[0_0_6px_#34d399]"></span>
-                  </span>
-
-                  <span className="relative z-10 tracking-wide">{t('modal_view_live')}</span>
-                  <ExternalLink className="w-3.5 h-3.5 relative z-10 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300 rtl:-scale-x-100" />
+                  <span>{t('case_study_live_short')}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
-              <span className="text-xs font-display px-3 py-1 rounded-full bg-[#381B19] text-[#D68379] font-bold border border-[#572A26]">
-                {caseStudy.category}
+              <span className="text-xs font-medium text-[#64717A]">
+                {caseStudy.category === 'Branding & Web' ? 'Identité & Web' : caseStudy.category}
               </span>
               <button
                 onClick={onClose}
-                className="p-2 rounded-full border border-[#572A26] bg-[#251110] hover:border-[#D68379] text-rose-200 hover:text-[#D68379] transition-colors cursor-pointer"
-                aria-label="Close modal"
+                className="p-2 rounded-full border border-[#DCE7E5] bg-[#F7FAF9] hover:border-[#629F96] text-[#55626B] hover:text-[#182026] transition-colors cursor-pointer"
+                aria-label="Fermer la fenêtre"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
           </div>
 
           {/* Scrollable Modal Content */}
-          <div className="flex-1 overflow-y-auto p-6 sm:p-10 space-y-10">
-            {/* Title & Client Banner */}
+          <div className="flex-1 overflow-y-auto p-6 sm:p-10 space-y-8 bg-[#F8FBFA]">
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-4 text-xs font-display text-rose-300/60 border-b border-[#381B19] pb-3">
+              <div className="flex flex-wrap items-center gap-4 text-xs text-[#64717A] border-b border-[#E3ECEA] pb-3 font-medium">
                 <span className="flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5 text-[#D68379]" />
-                  {t('modal_client')}: <strong className="text-[#fff8f0] font-bold">{caseStudy.client}</strong>
+                  <Layers className="w-3.5 h-3.5 text-[#629F96]" />
+                  {t('case_study_client')}: <strong className="text-[#182026] font-semibold">{caseStudy.client}</strong>
                 </span>
+                <span aria-hidden="true" className="text-[#C7D6D4]">·</span>
                 <span className="flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-[#D68379]" />
-                  {t('modal_year')}: <strong className="text-[#fff8f0] font-bold">{caseStudy.year}</strong>
+                  <Calendar className="w-3.5 h-3.5 text-[#629F96]" />
+                  {t('case_study_release')}: <strong className="text-[#182026] font-semibold tabular-nums">{caseStudy.year}</strong>
                 </span>
               </div>
 
-              <h1 className="text-4xl sm:text-6xl font-serif font-bold tracking-tight text-[#fff8f0]">
+              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#182026]">
                 {caseStudy.title}
               </h1>
 
-              <p className="text-lg sm:text-xl text-rose-200/80 max-w-3xl leading-relaxed font-sans font-light">
+              <p className="text-base sm:text-lg text-[#55626B] max-w-3xl leading-relaxed">
                 {caseStudy.summary}
               </p>
-
-              {/* Top Prominent Action Links */}
-              {caseStudy.liveUrl && (
-                <div className="flex flex-wrap items-center gap-4 pt-2">
-                  <a
-                    href={caseStudy.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="relative group overflow-hidden px-8 py-3.5 rounded-full bg-gradient-to-r from-[#B85C52] via-[#C8746B] to-[#D68379] text-[#fff8f0] font-display font-bold text-sm flex items-center gap-3 transition-all duration-300 animate-pulse-glow hover:scale-105 active:scale-95 shadow-xl cursor-pointer"
-                    data-cursor="VISIT"
-                  >
-                    <span className="relative flex h-3 w-3 shrink-0">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-90"></span>
-                      <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
-                    </span>
-
-                    <span className="relative z-10 tracking-wide">{t('modal_view_live')}</span>
-                    <ExternalLink className="w-4 h-4 relative z-10 group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300 rtl:-scale-x-100" />
-                  </a>
-                </div>
-              )}
-
-              {/* Project Specification Metadata Table */}
-              {(caseStudy.projectType || caseStudy.industry || caseStudy.targetAudience || caseStudy.coreFocus) && (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 p-6 rounded-2xl bg-[#251110] border border-[#572A26] text-xs font-sans">
-                  {caseStudy.projectType && (
-                    <div className="space-y-1">
-                      <span className="font-display font-bold text-[#D68379] uppercase block">{t('modal_project_type')}</span>
-                      <span className="text-[#fff8f0] font-medium">{caseStudy.projectType}</span>
-                    </div>
-                  )}
-                  {caseStudy.industry && (
-                    <div className="space-y-1">
-                      <span className="font-display font-bold text-[#D68379] uppercase block">{t('modal_industry')}</span>
-                      <span className="text-[#fff8f0] font-medium">{caseStudy.industry}</span>
-                    </div>
-                  )}
-                  {caseStudy.targetAudience && (
-                    <div className="space-y-1">
-                      <span className="font-display font-bold text-[#D68379] uppercase block">{t('modal_audience')}</span>
-                      <span className="text-[#fff8f0] font-medium">{caseStudy.targetAudience}</span>
-                    </div>
-                  )}
-                  {caseStudy.coreFocus && (
-                    <div className="space-y-1">
-                      <span className="font-display font-bold text-[#D68379] uppercase block">{t('modal_focus')}</span>
-                      <span className="text-[#fff8f0] font-medium">{caseStudy.coreFocus}</span>
-                    </div>
-                  )}
-                </div>
-              )}
             </div>
 
-            {/* 1. PROJECT OVERVIEW */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-[#251110] border border-[#572A26] space-y-3">
-              <h3 className="text-xl font-serif font-bold text-[#D68379] flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#D68379]" />
-                {t('modal_overview_title')}
-              </h3>
-              <p className="text-sm sm:text-base text-rose-200/90 leading-relaxed font-sans font-light">
-                {caseStudy.process}
-              </p>
+            <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E3ECEA] space-y-3">
+              <h3 className="text-lg font-bold text-[#182026]">{t('case_study_overview')}</h3>
+              <p className="text-sm sm:text-base text-[#55626B] leading-relaxed">{caseStudy.process}</p>
             </div>
 
-            {/* 2. DESIGN SYSTEM & BRAND IDENTITY */}
-            {caseStudy.designSystemSpecs && (
-              <div className="p-6 sm:p-8 rounded-3xl bg-[#251110] border border-[#572A26] space-y-4">
-                <h3 className="text-xl font-serif font-bold text-[#D68379] flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#D68379]" />
-                  {t('modal_design_system_title')}
-                </h3>
-                <p className="text-sm sm:text-base text-rose-200/90 leading-relaxed font-sans font-light">
-                  {caseStudy.designSystemSpecs.summary}
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                  {caseStudy.designSystemSpecs.colors.map((c, idx) => (
-                    <div key={idx} className="flex items-center gap-3 p-4 rounded-2xl bg-[#150B0A] border border-[#381B19]">
-                      <div
-                        className="w-10 h-10 rounded-xl border border-white/20 shrink-0 shadow-inner"
-                        style={{ backgroundColor: c.hex }}
-                      />
-                      <div>
-                        <span className="text-sm font-serif font-bold text-[#fff8f0] block">{c.name}</span>
-                        <span className="text-xs font-mono text-[#D68379]">{c.role} ({c.hex})</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <p className="text-xs text-rose-300/80 italic font-sans">
-                  {caseStudy.designSystemSpecs.footerNote}
-                </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="p-6 rounded-2xl bg-white border border-[#E3ECEA] space-y-2">
+                <span className="text-xs font-bold text-[#55626B] uppercase block">{t('case_study_challenge')}</span>
+                <p className="text-sm text-[#55626B] leading-relaxed">{caseStudy.problem}</p>
               </div>
-            )}
-
-            {/* 3. THE CHALLENGE & CORE SOLUTIONS */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-[#251110] border border-[#572A26] space-y-5">
-              <h3 className="text-xl font-serif font-bold text-[#D68379] flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-rose-500" />
-                {t('modal_challenge_solution_title')}
-              </h3>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="p-5 rounded-2xl bg-[#150B0A] border border-[#381B19] space-y-2">
-                  <span className="text-xs font-display font-bold text-rose-400 uppercase block">
-                    {t('modal_the_challenge')}
-                  </span>
-                  <p className="text-sm text-rose-200/80 leading-relaxed font-sans font-light">
-                    {caseStudy.problem}
-                  </p>
-                </div>
-
-                <div className="p-5 rounded-2xl bg-[#150B0A] border border-[#381B19] space-y-2">
-                  <span className="text-xs font-display font-bold text-emerald-400 uppercase block">
-                    {t('modal_core_solution')}
-                  </span>
-                  <p className="text-sm text-rose-200/80 leading-relaxed font-sans font-light">
-                    {caseStudy.solution}
-                  </p>
-                </div>
+              <div className="p-6 rounded-2xl bg-[#EDF6F5] border border-[#DCECE9] space-y-2">
+                <span className="text-xs font-bold text-[#4E8A81] uppercase block">{t('case_study_solution')}</span>
+                <p className="text-sm text-[#182026] leading-relaxed">{caseStudy.solution}</p>
               </div>
             </div>
 
-            {/* 3. MY ROLE */}
-            {caseStudy.myRoleSpecs && (
-              <div className="p-6 rounded-3xl bg-[#251110] border border-[#572A26] space-y-4">
-                <div className="space-y-1">
-                  <h3 className="text-xl font-serif font-bold text-[#D68379] flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#D68379]" />
-                    {language === 'ar' ? `دوري ومسؤولياتي — ${caseStudy.myRoleSpecs.title}` : language === 'fr' ? `Mon Rôle — ${caseStudy.myRoleSpecs.title}` : `MY ROLE — ${caseStudy.myRoleSpecs.title}`}
-                  </h3>
-                  <p className="text-sm text-rose-200/80 font-sans">
-                    {caseStudy.myRoleSpecs.description}
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                  {caseStudy.myRoleSpecs.responsibilities.map((resp, idx) => (
-                    <div key={idx} className="p-4 rounded-2xl bg-[#150B0A] border border-[#381B19] space-y-2">
-                      <span className="text-xs font-display font-bold text-[#D68379] uppercase block">{resp.title}</span>
-                      <p className="text-xs text-rose-200/80 font-sans leading-relaxed">{resp.text}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* 4. TECH STACK & PROFESSIONAL TOOLS */}
-            {caseStudy.techStackTools && caseStudy.techStackTools.length > 0 && (
-              <div className="p-6 rounded-3xl bg-[#251110] border border-[#572A26] space-y-4">
-                <h3 className="text-xl font-serif font-bold text-[#D68379] flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#D68379]" />
-                  {t('modal_tech_stack_title')}
-                </h3>
-                <div className="flex flex-wrap gap-2.5">
-                  {caseStudy.techStackTools.map((tool, idx) => (
-                    <span
-                      key={idx}
-                      className="px-4 py-2 rounded-xl bg-[#150B0A] border border-[#572A26] text-xs font-mono text-[#fff8f0] shadow-sm"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* 5. KEY PLATFORM FEATURES */}
-            {caseStudy.keyPlatformFeatures && caseStudy.keyPlatformFeatures.length > 0 && (
-              <div className="p-6 rounded-3xl bg-[#251110] border border-[#572A26] space-y-4">
-                <h3 className="text-xl font-serif font-bold text-[#D68379] flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#D68379]" />
-                  {t('modal_key_features_title')}
-                </h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {caseStudy.keyPlatformFeatures.map((feat, idx) => (
-                    <div key={idx} className="p-5 rounded-2xl bg-[#150B0A] border border-[#381B19] space-y-2">
-                      <h4 className="text-sm font-serif font-bold text-[#fff8f0] flex items-center gap-2">
-                        <span className="text-[#D68379] font-mono text-xs">0{idx + 1}.</span>
-                        {feat.title}
-                      </h4>
-                      <p className="text-xs text-rose-200/80 font-sans leading-relaxed">{feat.text}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* 6. PROJECT RESULTS & STRATEGIC TAKEAWAYS */}
-            {caseStudy.strategicTakeaway && (
-              <div className="p-6 rounded-3xl bg-[#251110] border border-[#572A26] space-y-4">
-                <h3 className="text-xl font-serif font-bold text-[#D68379] flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                  {t('modal_results_title')}
-                </h3>
-                <p className="text-sm sm:text-base text-rose-200/90 leading-relaxed font-sans font-light">
-                  {caseStudy.strategicTakeaway.summary}
-                </p>
-                <div className="p-5 rounded-2xl bg-[#150B0A] border border-[#D68379]/40 space-y-2">
-                  <span className="text-xs font-display font-bold text-[#D68379] uppercase block">
-                    {language === 'ar' ? 'الخلاصة الاستراتيجية' : language === 'fr' ? 'Leçon Stratégique Clé' : 'Key Growth Takeaway'}
-                  </span>
-                  <p className="text-xs sm:text-sm text-[#fff8f0] font-sans leading-relaxed italic">
-                    "{caseStudy.strategicTakeaway.keyGrowthTakeaway}"
-                  </p>
-                </div>
-              </div>
-            )}
-
-            {/* Brand Identity & Design System Specs */}
             <BrandIdentitySection
               colorPalette={caseStudy.colorPalette}
               typography={caseStudy.typography}
               brandSpecs={caseStudy.brandSpecs}
             />
 
-            {/* Metrics Highlights Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 rounded-2xl bg-[#251110] border border-[#572A26]">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 rounded-2xl bg-white border border-[#E3ECEA]">
               {caseStudy.metrics.map((metric, idx) => (
                 <div key={idx} className="space-y-1">
-                  <span className="text-xs font-display text-rose-300/70 uppercase flex items-center gap-1">
-                    <TrendingUp className="w-3 h-3 text-[#D68379]" />
+                  <span className="text-xs text-[#64717A] flex items-center gap-1 font-medium">
+                    <TrendingUp className="w-3 h-3 text-[#629F96]" />
                     {metric.label}
                   </span>
-                  <p className="text-2xl sm:text-3xl font-serif font-bold text-[#D68379]">
-                    {metric.value}
-                  </p>
+                  <p className="text-2xl font-bold text-[#629F96] tabular-nums">{metric.value}</p>
                 </div>
               ))}
             </div>
 
-            {/* Key Deliverables */}
-            <div className="space-y-4 p-6 sm:p-8 rounded-2xl bg-[#251110] text-[#fff8f0] border border-[#572A26]">
-              <h3 className="text-lg font-serif font-bold text-[#D68379] flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-[#D68379]" />
-                {t('modal_deliverables_title')}
+            <div className="space-y-4 p-6 sm:p-8 rounded-2xl bg-white border border-[#E3ECEA]">
+              <h3 className="text-lg font-bold text-[#182026] flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-[#629F96]" />
+                {t('case_study_deliverables')}
               </h3>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-rose-200/90 font-sans">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#55626B]">
                 {caseStudy.deliverables.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="text-[#D68379] font-display font-bold mt-0.5">✓</span>
+                    <span className="text-[#629F96] font-bold mt-0.5">✓</span>
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Bottom Actions Footer */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#381B19]">
-              <div className="flex items-center gap-4">
-                {caseStudy.liveUrl && (
-                  <a
-                    href={caseStudy.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="relative group overflow-hidden px-6 py-3 rounded-full bg-gradient-to-r from-[#B85C52] via-[#C8746B] to-[#D68379] text-[#fff8f0] font-display font-bold text-sm flex items-center gap-3 transition-all duration-300 animate-pulse-glow hover:scale-105 active:scale-95 shadow-xl cursor-pointer"
-                    data-cursor="VISIT"
-                  >
-                    <span className="relative flex h-2.5 w-2.5 shrink-0">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-90"></span>
-                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-                    </span>
-
-                    <span className="relative z-10 tracking-wide">{t('modal_view_live')}</span>
-                    <ExternalLink className="w-4 h-4 relative z-10 group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300 rtl:-scale-x-100" />
-                  </a>
-                )}
-              </div>
-
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#E3ECEA]">
+              {caseStudy.liveUrl && (
+                <a
+                  href={caseStudy.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3 rounded-full bg-[#629F96] hover:bg-[#4E8A81] text-white font-semibold text-sm inline-flex items-center gap-2 shadow-sm transition-colors"
+                >
+                  <span>{t('case_study_live_btn')}</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              )}
               <button
                 onClick={onClose}
-                className="px-6 py-3 rounded-full bg-[#251110] border border-[#572A26] text-rose-200 hover:text-[#fff8f0] font-display text-xs cursor-pointer"
+                className="px-6 py-3 rounded-full bg-white border border-[#DCE7E5] hover:border-[#629F96] text-[#182026] font-semibold text-xs cursor-pointer"
               >
-                {t('modal_close')}
+                {language === 'ar' ? 'إغلاق' : language === 'fr' ? 'Fermer' : 'Close'}
               </button>
             </div>
           </div>

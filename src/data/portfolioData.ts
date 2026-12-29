@@ -1,21 +1,47 @@
-import { CaseStudy, ServiceTrack, ToolStack, TimelineItem, Testimonial, StatItem, SkillItem, SkillCategoryGroup, SoftwareToolGroup } from '../types';
+import { CaseStudy, ServiceTrack, ToolStack, TimelineItem, Testimonial, StatItem, SkillItem, SoftwareToolGroup } from '../types';
+
+const MAGICOO_WEBSITE_SCREENSHOTS = [
+  "https://maesroursalah.github.io/portfolio/MS%20SCREENSHOTS/Capture%20d%27%C3%A9cran%202026-12-28%20031302.png",
+  "https://maesroursalah.github.io/portfolio/MS%20SCREENSHOTS/Capture%20d%27%C3%A9cran%202026-12-28%20031325.png",
+  "https://maesroursalah.github.io/portfolio/MS%20SCREENSHOTS/Capture%20d%27%C3%A9cran%202026-12-28%20031406.png",
+  "https://maesroursalah.github.io/portfolio/MS%20SCREENSHOTS/Capture%20d%27%C3%A9cran%202026-12-28%20032025.png",
+  "https://maesroursalah.github.io/portfolio/MS%20SCREENSHOTS/Capture%20d%27%C3%A9cran%202026-12-28%20032107.png",
+  "https://maesroursalah.github.io/portfolio/MS%20SCREENSHOTS/Capture%20d%27%C3%A9cran%202026-12-28%20032206.png",
+  "https://maesroursalah.github.io/portfolio/MS%20SCREENSHOTS/Capture%20d%27%C3%A9cran%202026-12-28%20032254.png",
+  "https://maesroursalah.github.io/portfolio/MS%20SCREENSHOTS/Capture%20d%27%C3%A9cran%202026-12-28%20032320.png",
+  "https://maesroursalah.github.io/portfolio/MS%20SCREENSHOTS/Capture%20d%27%C3%A9cran%202026-12-28%20032349.png",
+  "https://maesroursalah.github.io/portfolio/MS%20SCREENSHOTS/Capture%20d%27%C3%A9cran%202026-12-28%20032425.png"
+];
+
+const MAGICOO_DASHBOARD_SCREENSHOTS = [
+  "https://maesroursalah.github.io/portfolio/MS%20DASHBOARD/Capture%20d%27%C3%A9cran%202026-12-28%20032626.png",
+  "https://maesroursalah.github.io/portfolio/MS%20DASHBOARD/Capture%20d%27%C3%A9cran%202026-12-28%20032711.png",
+  "https://maesroursalah.github.io/portfolio/MS%20DASHBOARD/Capture%20d%27%C3%A9cran%202026-12-28%20032750.png",
+  "https://maesroursalah.github.io/portfolio/MS%20DASHBOARD/Capture%20d%27%C3%A9cran%202026-12-28%20032825.png",
+  "https://maesroursalah.github.io/portfolio/MS%20DASHBOARD/Capture%20d%27%C3%A9cran%202026-12-28%20032850.png",
+  "https://maesroursalah.github.io/portfolio/MS%20DASHBOARD/Capture%20d%27%C3%A9cran%202026-12-28%20032912.png",
+  "https://maesroursalah.github.io/portfolio/MS%20DASHBOARD/Capture%20d%27%C3%A9cran%202026-12-28%20032954.png",
+  "https://maesroursalah.github.io/portfolio/MS%20DASHBOARD/Capture%20d%27%C3%A9cran%202026-12-28%20033026.png",
+  "https://maesroursalah.github.io/portfolio/MS%20DASHBOARD/Capture%20d%27%C3%A9cran%202026-12-28%20033055.png",
+  "https://maesroursalah.github.io/portfolio/MS%20DASHBOARD/Capture%20d%27%C3%A9cran%202026-12-28%20033135.png"
+];
 
 export const PERSONAL_INFO = {
   name: "MESROUR SALAH EDDINE",
-  logo: "https://i.postimg.cc/rs1xF7y9/Change-logo-color-and-delete-202608040456.jpg",
-  title: "Graphic Designer x Developer",
-  tagline: "Solo Graphic Designer & Developer (Hybrid Specialist) actively seeking a full-time job role.",
-  bio: "I am a multidisciplinary creator specializing in end-to-end Brand Identity Design and Web Development. From conceptualizing unique logos and comprehensive graphic charters to writing clean code for fully tailored websites, I ensure that every touchpoint is visually striking and technically optimized.",
+  logo: "https://maesroursalah.github.io/portfolio/Teal%20Infinity%20Loop%20Emblem.png",
+  title: "Designer Graphique x Développeur Web",
+  tagline: "Designer Graphique & Développeur Web indépendant (profil hybride) disponible pour un poste à temps plein.",
+  bio: "Je suis un créateur pluridisciplinaire spécialisé dans la conception d'identités de marque de bout en bout et le développement web. De la création de logos uniques et de chartes graphiques complètes à l'écriture d'un code propre pour des sites web sur mesure, je veille à ce que chaque point de contact soit visuellement marquant et techniquement optimisé.",
   avatar: "https://i.postimg.cc/WbzYf3hk/Untitled-design-(37).png",
-  location: "Casablanca Sidi Maarouf, Morocco",
+  location: "Casablanca Sidi Maarouf, Maroc",
   email: "messroursalah@gmail.com",
   phone: "0652297244",
   whatsapp: "https://wa.me/212652297244",
-  availability: "Actively Looking for a Full-Time Job Role (Graphic Designer x Developer)",
+  availability: "Disponible pour un poste à temps plein (Designer Graphique x Développeur Web)",
   socials: {
     behance: "https://behance.net/mesroursalaheddine",
     dribbble: "https://dribbble.net/mesroursalah",
-    github: "https://github.com/mesroursalah",
+    github: "https://github.com/Maesroursalah",
     linkedin: "https://linkedin.com/in/mesroursalaheddine",
     instagram: "https://instagram.com/mesrour.design",
   }
@@ -23,92 +49,191 @@ export const PERSONAL_INFO = {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
+    id: "magicoo-store",
+    title: "MAGICOO STORE",
+    client: "MAGICOO STORE",
+    year: "2025",
+    category: "Branding & Web",
+    isFeatured: true,
+    tags: ["E-Commerce", "Boutique en Ligne", "Dashboard Admin", "Next.js & React", "Design System", "Store"],
+    thumbnail: "https://maesroursalah.github.io/portfolio/Untitled%20Design%20%284%29.png",
+    heroImage: MAGICOO_WEBSITE_SCREENSHOTS[0],
+    summary: "Écosystème Complet : Boutique E-Commerce & Tableau de Bord de Contrôle Produits",
+    projectType: "Boutique Web (Front-Office) + Dashboard Admin (Back-Office)",
+    industry: "E-Commerce & Retail Lifestyle",
+    targetAudience: "Acheteurs en ligne & Équipe de gestion catalogue / stock",
+    coreFocus: "Architecture Dual-Interface : Vente Client & Contrôle Produits Temps Réel",
+    process: "MAGICOO STORE est une solution e-commerce complète combinant une vitrine commerciale fluide pour les clients finaux et un tableau de bord d'administration dédié au pilotage des produits. Conçue de bout en bout, la plateforme relie directement la gestion des fiches produits, des tarifs et des stocks SKU au catalogue en ligne sans friction technique.",
+    designSystemSpecs: {
+      summary: "L'identité visuelle relie l'univers éditorial de la boutique et la lisibilité analytique du tableau de bord administrateur autour d'une palette cohérente :",
+      colors: [
+        { name: "Sauge Minérale", hex: "#629F96", role: "Accent Principal & États Actifs", textColor: "#ffffff" },
+        { name: "Noir Obsidienne", hex: "#182026", role: "Sidebar Admin & Typographie", textColor: "#ffffff" },
+        { name: "Ivoire Studio", hex: "#FAF9F6", role: "Toile Boutique & Lisibilité", textColor: "#000000" }
+      ],
+      footerNote: "Un langage visuel unifié permettant aux équipes internes de gérer le catalogue avec précision tout en offrant une expérience client raffinée."
+    },
+    problem: "Les boutiques classiques séparent souvent la vitrine client et la gestion des stocks sur des outils lourds, ce qui ralentit la mise à jour des prix, la gestion des références SKU et la réactivité lors des ruptures.",
+    solution: "Développement d'un écosystème unifié : une boutique e-commerce rapide côté client et un Dashboard Admin sur mesure permettant de contrôler chaque produit (stock, prix, statut actif/masqué, variantes) et de suivre les commandes en temps réel.",
+    myRoleSpecs: {
+      title: "Architecte UI/UX & Développeur Full-Stack (Site + Dashboard)",
+      description: "Conception et développement intégral des deux volets complémentaires de la plateforme :",
+      responsibilities: [
+        { title: "Boutique E-Commerce (Front-Office)", text: "Design éditorial du catalogue, fiches produits détaillées, filtres rapides et tunnel panier fluide." },
+        { title: "Dashboard Admin (Back-Office)", text: "Création de l'interface de contrôle produits : gestion SKU, mise à jour des stocks, tarifs et statuts de publication." },
+        { title: "Synchronisation & Performance", text: "Liaison directe entre les modifications du panneau d'administration et l'affichage temps réel sur le site." }
+      ]
+    },
+    techStackTools: [
+      "Figma",
+      "React 19",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Dashboard CRUD Produits"
+    ],
+    keyPlatformFeatures: [
+      { title: "Boutique E-Commerce Haute Conversion", text: "Grille produit claire, ajout rapide au panier et navigation responsive pensée mobile-first." },
+      { title: "Tableau de Contrôle Produits (CRUD)", text: "Interface dédiée pour ajouter, modifier ou masquer des produits et ajuster les prix en un clic." },
+      { title: "Monitoring Stock & Alertes SKU", text: "Suivi instantané des quantités disponibles avec indicateurs visuels de stock faible ou rupture." },
+      { title: "Analytique Ventes & Commandes", text: "Vue synthétique des performances commerciales, suivi des commandes et gestion des statuts." }
+    ],
+    dashboardSpecs: {
+      title: "Tableau de Bord Admin — Contrôle Produits",
+      subtitle: "Back-Office Centralisé · Synchronisation Instantanée Boutique ↔ Stock",
+      summary: "Le cœur opérationnel de MAGICOO STORE : un panneau d'administration conçu pour piloter l'ensemble du catalogue produit sans dépendance technique. Chaque modification de stock, tarif ou visibilité est répercutée immédiatement sur la boutique en ligne.",
+      previewImage: MAGICOO_DASHBOARD_SCREENSHOTS[0],
+      screenshots: MAGICOO_DASHBOARD_SCREENSHOTS,
+      highlights: [
+        { label: "Catalogue SKU", value: "CRUD Complet" },
+        { label: "Contrôle Stock", value: "Temps Réel" },
+        { label: "Tarification", value: "Édition Directe" },
+        { label: "Publication", value: "Toggle Actif / Masqué" }
+      ],
+      modules: [
+        { title: "Gestion des Fiches Produits", text: "Création et édition des titres, visuels, descriptions, catégories et variantes directement depuis le tableau de bord." },
+        { title: "Contrôle d'Inventaire & Alertes", text: "Suivi des quantités par référence SKU avec badges automatiques (En stock, Stock faible) pour anticiper les réassorts." },
+        { title: "Pilotage Prix & Statut en 1 Clic", text: "Ajustement rapide des tarifs et interrupteur de visibilité permettant d'activer ou retirer un produit instantanément." },
+        { title: "Suivi des Ventes & Commandes", text: "Graphique d'activité commerciale et file de traitement des commandes clients centralisée." }
+      ]
+    },
+    strategicTakeaway: {
+      summary: "MAGICOO STORE réunit l'attractivité d'une boutique moderne et la puissance d'un back-office sur mesure pour un contrôle total des produits.",
+      keyGrowthTakeaway: "Donner au propriétaire un dashboard clair et réactif pour gérer stock, prix et commandes accélère la mise en marché et élimine les erreurs d'inventaire."
+    },
+    metrics: [
+      { label: "Architecture", value: "Site + Dashboard" },
+      { label: "Contrôle Produits", value: "Temps Réel" },
+      { label: "Gestion Stock", value: "SKU & Alertes" },
+      { label: "Expérience Client", value: "Mobile-First" }
+    ],
+    deliverables: [
+      "Boutique E-Commerce complète (Front-Office client)",
+      "Dashboard Admin de gestion et contrôle des produits",
+      "Module inventaire SKU avec alertes de stock automatiques",
+      "Édition directe des prix, visuels et statuts de publication",
+      "Graphiques de suivi des ventes et gestion des commandes"
+    ],
+    gallery: MAGICOO_WEBSITE_SCREENSHOTS,
+    screenshots: MAGICOO_WEBSITE_SCREENSHOTS,
+    liveUrl: "https://magicoostore.github.io/FINAL-website/"
+  },
+  {
     id: "zaphyre",
     title: "ZAPHYRE",
     client: "ZAPHYRE Parfums",
     year: "2025",
     category: "Branding & Web",
-    tags: ["E-Commerce", "Luxury Perfume", "B2B / B2C", "Brand Experience"],
+    tags: ["E-Commerce", "Parfumerie de Luxe", "B2B / B2C", "Expérience de Marque"],
     thumbnail: "https://noureddinelmobaraki-web.github.io/nl-audio-cdn/BG.SITES/1.png",
     heroImage: "https://noureddinelmobaraki-web.github.io/nl-audio-cdn/BG.SITES/1.png",
-    summary: "Premium Fragrances E-Commerce Ecosystem & Brand Experience",
-    projectType: "E-Commerce Ecosystem (B2C & B2B Wholesale)",
-    industry: "Luxury Perfumery & Cosmetics",
-    targetAudience: "Retail Consumers & Fragrance Wholesalers / Distributors",
-    coreFocus: "Visual Identity UI Design & Localized Fulfillment Logistics",
-    process: "ZAPHYRE is a high-end, minimalist e-commerce platform dedicated to showcasing premium fragrances. Built on a hybrid commercial framework, the platform serves a dual business pipeline: delivering bespoke custom perfume vaults to retail end-consumers (B2C), and providing a fast path for corporate bulk buyers and verified distributors (B2B). The goal was to build an elite digital experience that seamlessly handles localized logistical needs alongside luxury branding.",
+    summary: "Écosystème E-Commerce de Parfums de Prestige & Expérience de Marque",
+    projectType: "Écosystème E-Commerce (B2C & Vente en Gros B2B)",
+    industry: "Haute Parfumerie & Cosmétiques",
+    targetAudience: "Clients particuliers & Grossistes / Distributeurs de parfums",
+    coreFocus: "Direction Artistique UI & Logistique de Livraison Localisée",
+    process: "ZAPHYRE est une plateforme e-commerce minimaliste et haut de gamme dédiée à la présentation de fragrances d'exception. Bâtie sur une architecture commerciale hybride, la plateforme répond à un double circuit : offrir des coffrets de parfums sur mesure aux particuliers (B2C) et proposer un accès rapide aux acheteurs professionnels et distributeurs agréés (B2B). L'objectif était de créer une expérience digitale d'élite intégrant la logistique locale au cœur d'un univers de luxe.",
     designSystemSpecs: {
-      summary: "The visual strategy was explicitly tailored to convey elegance, prestige, and extreme layout clarity. Breaking away from cluttered e-commerce designs, the interface works with a clean, high-contrast color strategy:",
+      summary: "La stratégie visuelle a été conçue pour transmettre élégance, prestige et lisibilité absolue. En rupture avec les boutiques surchargées, l'interface repose sur une palette contrastée et maîtrisée :",
       colors: [
-        { name: "Deep Sapphire Blue", hex: "#0E1E38", role: "Primary Authority", textColor: "#ffffff" },
-        { name: "Muted Desert Gold", hex: "#D4AF37", role: "Luxury Accents", textColor: "#000000" }
+        { name: "Bleu Saphir Profond", hex: "#0E1E38", role: "Autorité Principale", textColor: "#ffffff" },
+        { name: "Or Désert Mat", hex: "#D4AF37", role: "Accents de Luxe", textColor: "#000000" }
       ],
-      footerNote: "This palette provides sharp hierarchy across user triggers, navigation states, and selective high-end categories while keeping a clean layout flow."
+      footerNote: "Cette palette assure une hiérarchie nette entre les appels à l'action, les états de navigation et les gammes sélectives tout en préservant une lecture fluide."
     },
-    problem: "The B2C/B2B Friction: Designing an intuitive platform layout that keeps custom retail packages (\"Les Packs de Zaphyre\") active and easy to discover, while providing high-volume wholesale accounts (\"Grossiste Parfum\") a quick gateway to access dedicated bulk digital catalogs with strict Minimal Order Quantities (MOQ: 24 Pieces).",
-    solution: "Localized Fulfillment Integration: Setting up a seamless delivery calculation module built completely into the shopping funnel (\"Votre Ville\"). The logic handles urban logistics pricing automatically, displaying immediate city-wide transport distributions and flat rates dynamically across major local economic hubs.",
+    problem: "La friction B2C/B2B : concevoir une mise en page intuitive qui met en avant les coffrets particuliers (« Les Packs de Zaphyre ») tout en offrant aux comptes professionnels (« Grossiste Parfum ») un portail rapide vers les catalogues en gros avec quantité minimale de commande stricte (MOQ : 24 pièces).",
+    solution: "Intégration de livraison localisée : mise en place d'un module fluide de calcul des frais de port directement dans le tunnel d'achat (« Votre Ville »). Le système adapte automatiquement les tarifs de transport urbain et affiche les forfaits par ville à travers les principaux pôles économiques.",
     myRoleSpecs: {
-      title: "Lead Full-Stack Designer & Developer",
-      description: "As the Lead Full-Stack Designer & Developer, I held complete ownership of the system architecture from production prototyping to structural layout rollout:",
+      title: "Designer & Développeur Full-Stack Principal",
+      description: "En tant que Designer & Développeur Full-Stack principal, j'ai assuré la maîtrise complète de l'architecture système, du prototypage produit jusqu'au déploiement final :",
       responsibilities: [
-        { title: "Visual Identity & UX", text: "Developed custom typography hierarchies, UI design systems, and responsive asset grids." },
-        { title: "Logistics Engineering", text: "Integrated real-time shipping selectors managing variable city-wide distribution pathways." },
-        { title: "Frontend Development", text: "Built the modular, highly optimized responsive interfaces ensuring fluid, mobile-first shopping loops." }
+        { title: "Identité Visuelle & UX", text: "Création des hiérarchies typographiques, des design systems UI et des grilles de présentation responsives." },
+        { title: "Ingénierie Logistique", text: "Intégration de sélecteurs de livraison en temps réel gérant les barèmes tarifaires selon chaque ville." },
+        { title: "Développement Frontend", text: "Développement d'interfaces modulaires et optimisées garantissant un parcours d'achat fluide mobile-first." }
       ]
     },
     techStackTools: [],
     keyPlatformFeatures: [
-      { title: "Dual-Tier Gateway", text: "Targeted landing pathways cleanly splitting workflows for retail shoppers and private wholesale catalog buyers." },
-      { title: "Smart Delivery Matrix Engine", text: "Interactive city selection elements auto-adjusting logistics fees based on distribution distance at checkout." },
-      { title: "Refined Minimalist Navigation", text: "Clean filtering grids segmented clearly by user preference profiles (Tout, Homme, Femme, Unisexe, Packs, Grossiste)." }
+      { title: "Portail à Double Niveau", text: "Parcours ciblés séparant proprement l'expérience client particulier de l'accès catalogue réservé aux grossistes." },
+      { title: "Moteur Matriciel de Livraison", text: "Sélecteur interactif par ville ajustant automatiquement les frais d'expédition dès la validation du panier." },
+      { title: "Navigation Minimaliste Épurée", text: "Grilles de filtrage segmentées par profils (Tout, Homme, Femme, Unisexe, Packs, Grossiste)." }
     ],
     strategicTakeaway: {
-      summary: "The production layout successfully launched a credible, highly structured digital storefront for ZAPHYRE, perfectly merging luxury visuals with complex commercial features.",
-      keyGrowthTakeaway: "Pairing an authoritarian visual theme (Sapphire & Gold) with localized, high-utility delivery systems significantly maximizes user trust, driving up conversion metrics across both single retail buyers and major wholesale pipelines."
+      summary: "La mise en production a doté ZAPHYRE d'une vitrine digitale crédible et structurée, alliant esthétique de haute parfumerie et exigences commerciales avancées.",
+      keyGrowthTakeaway: "Associer une direction artistique affirmée (Saphir & Or) à un module de livraison localisé renforce la confiance des acheteurs et augmente nettement la conversion en B2C comme en B2B."
     },
     metrics: [
-      { label: "Channel Pipeline", value: "B2C / B2B" },
-      { label: "MOQ Standard", value: "24 Pcs" },
-      { label: "Logistics Modules", value: "Real-time" },
-      { label: "Checkout Conversion", value: "Optimized" }
+      { label: "Canaux de Vente", value: "B2C / B2B" },
+      { label: "Standard MOQ", value: "24 Pcs" },
+      { label: "Module Logistique", value: "Temps réel" },
+      { label: "Conversion Panier", value: "Optimisée" }
     ],
     deliverables: [
-      "End-to-End UX/UI Architecture & Responsive Asset Grids",
-      "Dual-Tier Retail & Wholesale Catalog Pathways",
-      "Sapphire & Gold Luxury Visual Design System",
-      "Localized City Delivery Calculation Module ('Votre Ville')",
-      "Minimalist Filter Navigation (Tout, Homme, Femme, Unisexe, Packs, Grossiste)",
-      "Fluid Mobile-First Shopping Loops"
+      "Architecture UX/UI complète & grilles responsives",
+      "Parcours différenciés Particuliers & Catalogue Grossiste",
+      "Design System de luxe Saphir & Or",
+      "Module de calcul de livraison par ville (« Votre Ville »)",
+      "Navigation par filtres (Tout, Homme, Femme, Unisexe, Packs, Grossiste)",
+      "Parcours d'achat optimisé Mobile-First"
     ],
     gallery: [
-      "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&q=80&w=1200",
-      "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&q=80&w=1200",
-      "https://images.unsplash.com/photo-1615397349754-cfa2066a298e?auto=format&fit=crop&q=80&w=1200"
+      "https://maesroursalah.github.io/portfolio/zaphyre%20screenshots/Capture%20d%27%C3%A9cran%202026-12-28%20024446.png",
+      "https://maesroursalah.github.io/portfolio/zaphyre%20screenshots/Capture%20d%27%C3%A9cran%202026-12-28%20024617.png",
+      "https://maesroursalah.github.io/portfolio/zaphyre%20screenshots/Capture%20d%27%C3%A9cran%202026-12-28%20024705.png",
+      "https://maesroursalah.github.io/portfolio/zaphyre%20screenshots/Capture%20d%27%C3%A9cran%202026-12-28%20024759.png",
+      "https://maesroursalah.github.io/portfolio/zaphyre%20screenshots/Capture%20d%27%C3%A9cran%202026-12-28%20024834.png"
+    ],
+    screenshots: [
+      "https://maesroursalah.github.io/portfolio/zaphyre%20screenshots/Capture%20d%27%C3%A9cran%202026-12-28%20024446.png",
+      "https://maesroursalah.github.io/portfolio/zaphyre%20screenshots/Capture%20d%27%C3%A9cran%202026-12-28%20024617.png",
+      "https://maesroursalah.github.io/portfolio/zaphyre%20screenshots/Capture%20d%27%C3%A9cran%202026-12-28%20024705.png",
+      "https://maesroursalah.github.io/portfolio/zaphyre%20screenshots/Capture%20d%27%C3%A9cran%202026-12-28%20024759.png",
+      "https://maesroursalah.github.io/portfolio/zaphyre%20screenshots/Capture%20d%27%C3%A9cran%202026-12-28%20024834.png"
     ],
     liveUrl: "https://zaphyre.netlify.app/",
     behanceUrl: "https://behance.net/mesroursalaheddine",
     colorPalette: [
-      { name: "Obsidian Dark", hex: "#0F0706", role: "Primary Canvas / Deep Background", textColor: "#ffffff" },
-      { name: "Deep Crimson Velvet", hex: "#381B19", role: "Structural Borders & Framing", textColor: "#ffffff" },
-      { name: "Rose Gold Metallic", hex: "#D68379", role: "Primary Brand Accent & Gold Foil", textColor: "#000000" },
-      { name: "Warm Silk Cream", hex: "#FFF8F0", role: "Serif Typography & Contrast Text", textColor: "#000000" },
-      { name: "Oud Royal Gold", hex: "#E5C158", role: "Flacon Accent & Emblem Stamp", textColor: "#000000" }
+      { name: "Noir Obsidienne", hex: "#0F0706", role: "Toile Principale / Fond Profond", textColor: "#ffffff" },
+      { name: "Velours Pourpre Profond", hex: "#381B19", role: "Bordures Structurelles & Cadres", textColor: "#ffffff" },
+      { name: "Or Rose Métallisé", hex: "#D68379", role: "Accent Principal & Dorure", textColor: "#000000" },
+      { name: "Crème Soie Chaude", hex: "#FFF8F0", role: "Typographie Serif & Contraste", textColor: "#000000" },
+      { name: "Or Oud Royal", hex: "#E5C158", role: "Détails Flacon & Emblème", textColor: "#000000" }
     ],
     typography: {
       displayFont: "Playfair Display / Cormorant Garamond",
-      displayUsage: "Luxury Serif Header & Product Nomenclature (Titles, Headlines, Edition Numbers)",
-      arabicFont: "Amiri / Traditional Naskh Calligraphy",
-      arabicUsage: "Official Brand Slogan: 'فن العطر الراقي' (The Art of Refined Fragrance)",
+      displayUsage: "Titres Serif de Luxe & Nomenclature Produits (Titres, Éditions)",
+      arabicFont: "Amiri / Calligraphie Naskh Traditionnelle",
+      arabicUsage: "Slogan Officiel : « فن العطر الراقي » (L'Art de la Fragrance Raffinée)",
       bodyFont: "Plus Jakarta Sans / Outfit",
-      bodyUsage: "E-Commerce Controls, Olfactory Pyramid Notes, Specifications & Navigation",
+      bodyUsage: "Contrôles E-Commerce, Notes Olfactives, Fiches Techniques & Navigation",
       sampleText: "ZAPHYRE — L'essence du luxe — Extrait de Parfum 100ml",
       arabicSampleText: "زافير — فن العطر الراقي — عطور فاخرة مخصصة"
     },
     brandSpecs: {
-      logoConcept: "Bespoke 'Z' Monogram intertwined within concentric gold-embossed rings and geometric Arabic star lattice lines, symbolizing timeless haute parfumerie heritage.",
+      logoConcept: "Monogramme « Z » sur mesure entrelacé dans des anneaux dorés concentriques et une trame géométrique étoilée, symbolisant le patrimoine de la haute parfumerie.",
       slogan: "L'essence du luxe — فن العطر الراقي",
-      packagingSpecs: "100ml Heavy crystal glass flacon with magnetic obsidian cap, hand-foiled rose gold typography, and velvet-lined luxury unboxing drawer.",
-      architecture: "Headless e-commerce application deployed on Netlify (zaphyre.netlify.app) with sub-second page rendering and dual LTR/RTL support.",
+      packagingSpecs: "Flacon en cristal lourd 100ml avec capot magnétique obsidienne, marquage à chaud or rose et coffret écrin doublé velours.",
+      architecture: "Application e-commerce headless déployée sur Netlify (zaphyre.netlify.app) avec rendu ultra-rapide et support bilingue LTR/RTL.",
       scentPyramid: {
         top: ["Bergamote de Calabre", "Safran d'Iran", "Cardamome Verte"],
         heart: ["Rose de Mai (Grasse)", "Jasmin Sambac", "Iris Noir Noble"],
@@ -117,69 +242,38 @@ export const CASE_STUDIES: CaseStudy[] = [
     }
   },
   {
-    id: "prism",
-    title: "PRISM",
-    client: "PRISM",
-    year: "2024",
-    category: "Web Dev",
-    tags: ["E-Commerce", "Branding", "Tailwind CSS", "Motion"],
-    thumbnail: "https://noureddinelmobaraki-web.github.io/nl-audio-cdn/BG.SITES/3.png",
-    heroImage: "https://noureddinelmobaraki-web.github.io/nl-audio-cdn/BG.SITES/3.png",
-    summary: "Rebranding and global direct-to-consumer digital portal showcasing hand-carved Moroccan luxury goods.",
-    problem: "Local Moroccan master artisans were struggling to reach international buyers because existing marketplaces lacked premium visual storytelling.",
-    process: "Combined authentic Amazigh geometric motifs with Swiss typographic layout principles. Built a fast, mobile-first WebGL scrollable showcase with multi-language (EN/FR/AR) support.",
-    solution: "An immersive e-commerce experience where visitors explore artisan stories, provenance certificates, and order custom pieces with global DHL tracking.",
-    metrics: [
-      { label: "International Revenue", value: "+310%" },
-      { label: "Mobile Traffic Share", value: "78%" },
-      { label: "Lighthouse Score", value: "98/100" }
-    ],
-    deliverables: [
-      "Visual Brand Identity & Logotype",
-      "Multilingual Next.js Storefront",
-      "Artisan Documentary Video Direction",
-      "Custom Packaging & Certificate Inserts"
-    ],
-    gallery: [
-      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&q=80&w=1200",
-      "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=1200"
-    ],
-    liveUrl: "https://prismmoo.github.io/ma/",
-    behanceUrl: "https://behance.net/gallery/atlas-artisans"
-  },
-  {
     id: "momento",
     title: "MOMENTO",
     client: "Casa Watch Boutique",
     year: "2025",
     category: "Branding & Web",
-    tags: ["Horology", "Luxury E-Commerce", "CRO & AOV", "Direct-To-Consumer"],
+    tags: ["Horlogerie", "E-Commerce de Luxe", "CRO & Panier Moyen", "Vente Directe"],
     thumbnail: "https://noureddinelmobaraki-web.github.io/nl-audio-cdn/BG.SITES/2.png",
     heroImage: "https://noureddinelmobaraki-web.github.io/nl-audio-cdn/BG.SITES/2.png",
-    summary: "Casa Watch Boutique • Luxury E-Commerce Platform & High-Velocity Conversion Architecture",
-    projectType: "Luxury E-Commerce Platform (Direct-To-Consumer)",
-    industry: "Horology & Premium Watches",
-    targetAudience: "Morocco (High-Intent Consumer Base)",
-    coreFocus: "Average Order Value (AOV) Optimization & Low-Friction Cart Engineering",
-    process: "MOMENTO (Casa Watch Boutique) is a highly stylized, performance-oriented e-commerce storefront showcasing premium, design-inspired timepieces. Built entirely around modern local conversion strategies, the platform bridges traditional horology prestige with highly optimized, direct-response transactional pipelines tailored to high-velocity social commerce workflows.",
+    summary: "Casa Watch Boutique • Plateforme E-Commerce Horlogère & Architecture à Haute Conversion",
+    projectType: "Plateforme E-Commerce de Luxe (Direct-to-Consumer)",
+    industry: "Horlogerie & Montres de Prestige",
+    targetAudience: "Maroc (Clientèle à forte intention d'achat)",
+    coreFocus: "Optimisation du Panier Moyen (AOV) & Tunnel Panier Sans Friction",
+    process: "MOMENTO (Casa Watch Boutique) est une boutique e-commerce stylisée et orientée performance mettant en valeur des garde-temps d'exception. Conçue autour des leviers de conversion locaux, la plateforme allie le prestige de l'horlogerie traditionnelle à des parcours transactionnels optimisés pour le commerce social à forte vélocité.",
     designSystemSpecs: {
-      summary: "The interface rejects heavy retail clutter, preferring an editorial design language similar to international luxury lookbooks. The inclusion of explicit inline credibility anchors like 'Real Photos' and 'Cash on Delivery' works actively to dissolve common local trust barriers directly at the discovery viewport.",
+      summary: "L'interface écarte toute surcharge visuelle pour privilégier un langage éditorial digne des lookbooks internationaux. L'intégration explicite d'ancres de réassurance comme « Photos Réelles » et « Paiement à la livraison » lève immédiatement les freins à l'achat dès la découverte.",
       colors: [
-        { name: "Soft Ivory / Cream", hex: "#FDFBF7", role: "Anti-Fatigue Canvas", textColor: "#000000" },
-        { name: "Obsidian Black", hex: "#111111", role: "Transactional Contrast", textColor: "#ffffff" },
-        { name: "Muted Gold", hex: "#C5A059", role: "Horology Authority", textColor: "#000000" }
+        { name: "Ivoire Doux / Crème", hex: "#FDFBF7", role: "Toile Anti-Fatigue", textColor: "#000000" },
+        { name: "Noir Obsidienne", hex: "#111111", role: "Contraste Transactionnel", textColor: "#ffffff" },
+        { name: "Or Mat", hex: "#C5A059", role: "Signature Horlogère", textColor: "#000000" }
       ],
-      footerNote: "Editorial typography and negative space layout structure engineered for maximum brand prestige and conversion velocity."
+      footerNote: "Typographie éditoriale et gestion généreuse des espaces négatifs pensées pour maximiser prestige et taux de transformation."
     },
-    problem: "1. Catalog Navigation & Brand Curation: Segmenting an expansive multi-brand directory (53 Timepieces) without complicating user flow. 2. Maximizing AOV: Capturing higher margins per checkout. 3. Checkout Friction Removal: Reducing multi-step drop-offs in local markets.",
-    solution: "1. Horizontal Slider Matrix: Distinct collection cards (Men / Women) paired with an elegant horizontal slider filtering premium tiers (Boss, Cartier, Casio) immediately. 2. Native Upsell Drawer: Single-click gift box package addition ('Avez-vous besoin du coffret de la montre? +25 dh') directly inside the slide-out mini-cart. 3. Inline Checkout Drawer: Single-stage fulfillment matrix capturing customer details and dynamic local city routing fees (e.g., Casablanca 20 dh).",
+    problem: "1. Navigation Catalogue & Sélection : structurer un répertoire multi-marques (53 modèles) sans alourdir la navigation. 2. Maximiser le panier moyen : augmenter la valeur de chaque commande. 3. Suppression des frictions : réduire l'abandon lors des tunnels multi-étapes.",
+    solution: "1. Carrousel Horizontal Structuré : cartes de collections distinctes (Homme / Femme) associées à un filtre fluide par maison horlogère (Boss, Cartier, Casio). 2. Vente Additionnelle Native : ajout en un clic du coffret cadeau (« Avez-vous besoin du coffret de la montre ? +25 dh ») directement dans le tiroir panier. 3. Tiroir de Commande Intégré : formulaire en une étape calculant dynamiquement les frais par ville (ex. Casablanca 20 dh).",
     myRoleSpecs: {
-      title: "Art Direction, CRO & Local Market Engineering",
-      description: "Complete technical and design ownership across editorial curation, conversion optimization, and local logistics workflows:",
+      title: "Direction Artistique, CRO & Ingénierie Marché Local",
+      description: "Prise en charge complète du design éditorial, de l'optimisation du taux de conversion (CRO) et de l'intégration logistique locale :",
       responsibilities: [
-        { title: "Interface Curation & Art Direction", text: "Managed typography styling using premium Serif structures and visual negative space configurations." },
-        { title: "Conversion Rate Optimization (CRO)", text: "Implemented strategic checkout behaviors including high-urgency call-to-actions ('Acquire' framework) and cart drawers." },
-        { title: "Local Market Engineering", text: "Managed localized validation protocols including automated shipping cost assignments and cash-on-delivery flows." }
+        { title: "Direction Artistique & UI", text: "Mise en scène typographique via des polices Serif éditoriales et une composition aérée haut de gamme." },
+        { title: "Optimisation de Conversion (CRO)", text: "Déploiement d'appels à l'action incitatifs et d'un tiroir panier instantané orienté passage à l'acte." },
+        { title: "Ingénierie Locale", text: "Intégration des protocoles locaux : calcul automatique des frais par ville et paiement à la livraison." }
       ]
     },
     techStackTools: [
@@ -187,55 +281,64 @@ export const CASE_STUDIES: CaseStudy[] = [
       "React 19",
       "TypeScript",
       "Tailwind CSS",
-      "Drawer Checkout Funnel",
-      "AOV Native Upsell",
-      "Dynamic City Logistics"
+      "Tunnel Panier Tiroir",
+      "Upsell Natif Panier",
+      "Logistique Dynamique par Ville"
     ],
     keyPlatformFeatures: [
-      { title: "Fluid Multi-Tier Filters", text: "Fast navigation controls enabling shoppers to cross-filter by gender categories and explicit horology brands (Boss, Cartier, Casio) seamlessly." },
-      { title: "High-Intent Product Display", text: "Minimalist pricing callouts, persistent secondary action links, and clear image carousels emphasizing macro-lens structural authenticity." },
-      { title: "Integrated Drawer Checkout Funnel", text: "A dynamic cart layout supporting real-time product counts, instant upsells ('Coffret Montre'), and immediate city shipping data calculations." }
+      { title: "Filtres Multi-Niveaux Fluides", text: "Contrôles rapides permettant de filtrer instantanément par genre et par marque horlogère (Boss, Cartier, Casio)." },
+      { title: "Fiches Produits Haute Intention", text: "Affichage tarifaire épuré, liens d'action clairs et carrousels photo macro valorisant l'authenticité des finitions." },
+      { title: "Tunnel de Commande en Tiroir", text: "Panier dynamique gérant quantités en direct, ajout du coffret cadeau et frais de livraison calculés en temps réel." }
     ],
     strategicTakeaway: {
-      summary: "The architectural deployment of MOMENTO serves as an ideal framework for scalable, localized luxury commerce. By designing cross-sell components directly inside the transaction loop and pairing them with high-end editorial visuals, the storefront effectively secures consumer validation while maximizing gross margins per single-user order.",
-      keyGrowthTakeaway: "Strategic UX Takeaway: High conversion rates do not require aggressive sales badges. An elegant brand canvas paired with single-tap checkout enhancements proves that premium aesthetic layouts can achieve superior financial efficiency."
+      summary: "L'architecture de MOMENTO constitue un modèle idéal pour le e-commerce de luxe local et évolutif. En intégrant l'upsell au cœur du panier dans un écrin éditorial soigné, la boutique rassure le client tout en maximisant la marge par commande.",
+      keyGrowthTakeaway: "Enseignement UX : la haute conversion ne nécessite pas de bannières promotionnelles agressives. Une direction artistique soignée associée à une commande fluide en une étape surclasse les schémas classiques."
     },
     metrics: [
-      { label: "Catalog Scale", value: "53 Timepieces" },
-      { label: "Checkout Engine", value: "1-Step Drawer" },
-      { label: "AOV Upsell", value: "Native +25 DH" },
-      { label: "Trust Anchor", value: "Cash on Delivery" }
+      { label: "Taille du Catalogue", value: "53 Modèles" },
+      { label: "Moteur de Commande", value: "Tiroir 1 Étape" },
+      { label: "Upsell Panier", value: "Natif +25 DH" },
+      { label: "Gage de Confiance", value: "Cash à Livraison" }
     ],
     deliverables: [
-      "Casa Watch Boutique Editorial Design Language & Lookbook Layout",
-      "Horizontal Multi-Tier Slider Matrix (Boss, Cartier, Casio Filters)",
-      "Slide-Out Mini-Cart Drawer with Native Gift Box Upsell ('+25 dh')",
-      "Single-Stage Inline Checkout Drawer with Dynamic City Logistics (Casablanca 20 dh)",
-      "Localized Credibility Anchors ('Real Photos' & 'Cash on Delivery')",
-      "High-Intent Macro-Lens Product Carousel Display"
+      "Direction Artistique éditoriale & Lookbook Casa Watch Boutique",
+      "Carrousel de filtres multi-marques (Boss, Cartier, Casio)",
+      "Tiroir panier coulissant avec ajout Coffret Cadeau (« +25 dh »)",
+      "Tunnel de commande en 1 étape avec tarif par ville (Casablanca 20 dh)",
+      "Badges de réassurance locaux (« Photos Réelles » & « Paiement à la livraison »)",
+      "Galerie produit haute précision macro"
     ],
     gallery: [
-      "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=80&w=1200",
-      "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&q=80&w=1200",
-      "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&q=80&w=1200"
+      "https://maesroursalah.github.io/portfolio/momento%20screenshots/Capture%20d%27%C3%A9cran%202026-12-29%20022519.png",
+      "https://maesroursalah.github.io/portfolio/momento%20screenshots/Capture%20d%27%C3%A9cran%202026-12-29%20022656.png",
+      "https://maesroursalah.github.io/portfolio/momento%20screenshots/Capture%20d%27%C3%A9cran%202026-12-29%20022725.png",
+      "https://maesroursalah.github.io/portfolio/momento%20screenshots/Capture%20d%27%C3%A9cran%202026-12-29%20022824.png",
+      "https://maesroursalah.github.io/portfolio/momento%20screenshots/Capture%20d%27%C3%A9cran%202026-12-29%20022903.png"
+    ],
+    screenshots: [
+      "https://maesroursalah.github.io/portfolio/momento%20screenshots/Capture%20d%27%C3%A9cran%202026-12-29%20022519.png",
+      "https://maesroursalah.github.io/portfolio/momento%20screenshots/Capture%20d%27%C3%A9cran%202026-12-29%20022656.png",
+      "https://maesroursalah.github.io/portfolio/momento%20screenshots/Capture%20d%27%C3%A9cran%202026-12-29%20022725.png",
+      "https://maesroursalah.github.io/portfolio/momento%20screenshots/Capture%20d%27%C3%A9cran%202026-12-29%20022824.png",
+      "https://maesroursalah.github.io/portfolio/momento%20screenshots/Capture%20d%27%C3%A9cran%202026-12-29%20022903.png"
     ],
     liveUrl: "https://momentowatch.github.io/ma/",
     colorPalette: [
-      { name: "Soft Ivory / Cream", hex: "#FDFBF7", role: "Anti-Fatigue Canvas", textColor: "#000000" },
-      { name: "Obsidian Black", hex: "#111111", role: "Transactional Contrast", textColor: "#ffffff" },
-      { name: "Muted Gold", hex: "#C5A059", role: "Horology Authority", textColor: "#000000" }
+      { name: "Ivoire Doux / Crème", hex: "#FDFBF7", role: "Toile Anti-Fatigue", textColor: "#000000" },
+      { name: "Noir Obsidienne", hex: "#111111", role: "Contraste Transactionnel", textColor: "#ffffff" },
+      { name: "Or Mat", hex: "#C5A059", role: "Signature Horlogère", textColor: "#000000" }
     ],
     typography: {
       displayFont: "Didot / Playfair Display",
-      displayUsage: "Editorial Serif Titles, Horology Brand Headings & Watch Model Nomenclature",
+      displayUsage: "Titres Serif Éditoriaux, Maisons Horlogères & Nomenclature Modèles",
       bodyFont: "Plus Jakarta Sans / Swiss Clean Sans",
-      bodyUsage: "Product Specifications, City Logistics Dropdowns & Cart Upsell Controls",
-      sampleText: "MOMENTO — Casa Watch Boutique — Premium Horology Timepieces"
+      bodyUsage: "Fiches techniques, sélecteurs de villes et commandes du panier",
+      sampleText: "MOMENTO — Casa Watch Boutique — Garde-Temps d'Exception"
     },
     brandSpecs: {
-      logoConcept: "Editorial minimalist serif typography with refined letter-spacing, conveying Swiss watchmaking heritage and Casablanca luxury boutique curation.",
-      slogan: "Casa Watch Boutique • Luxury E-Commerce Case Study",
-      packagingSpecs: "Optional presentation gift box upgrade ('Coffret Montre') integrated directly in mini-cart drawer (+25 DH)."
+      logoConcept: "Typographie Serif minimaliste à l'interlettrage maîtrisé, évoquant la tradition horlogère suisse et l'élégance d'une boutique casablancaise.",
+      slogan: "Casa Watch Boutique • Étude de Cas E-Commerce de Luxe",
+      packagingSpecs: "Option coffret cadeau de présentation (« Coffret Montre ») intégrée directement dans le mini-panier (+25 DH)."
     }
   }
 ];
@@ -243,109 +346,109 @@ export const CASE_STUDIES: CaseStudy[] = [
 export const SERVICE_TRACKS: ServiceTrack[] = [
   {
     track: "Design",
-    subtitle: "Enterprise UI/UX Strategy & Design Systems",
-    description: "Architecting accessible design tokens, atomic Figma libraries, and user-centered interfaces for complex enterprise software products.",
+    subtitle: "Stratégie UI/UX d'Entreprise & Design Systems",
+    description: "Architecture de tokens de design accessibles, bibliothèques atomiques Figma et interfaces centrées utilisateur pour logiciels complexes.",
     items: [
       {
         id: "design-systems",
-        title: "Atomic Design Systems & Tokens",
-        tagline: "Figma design tokens, component libraries & documentation",
-        description: "Standardizing visual elements into scalable atomic design tokens (colors, typography, spacing, dark/light themes) with comprehensive developer specs.",
+        title: "Design Systems Atomiques & Tokens",
+        tagline: "Tokens Figma, bibliothèques de composants & documentation",
+        description: "Standardisation des éléments visuels en tokens atomiques évolutifs (couleurs, typographie, espacements, thèmes) avec spécifications développeurs.",
         deliverables: [
-          "Figma Component Library & Design Tokens",
-          "WCAG AAA Accessibility Contrast Tokens",
-          "Interactive Component Guidelines & Specs",
-          "Light & Dark Mode Theme Infrastructure",
-          "Cross-Platform UI Design Handoff"
+          "Bibliothèque de composants Figma & Tokens",
+          "Tokens d'accessibilité et contraste WCAG AAA",
+          "Guides interactifs & spécifications de composants",
+          "Infrastructure thèmes clair & sombre",
+          "Handoff UI multi-plateforme"
         ],
-        timeline: "Core Competency",
-        impactArea: "Zero UI Inconsistency",
+        timeline: "Compétence Clé",
+        impactArea: "Zéro Incohérence UI",
         iconName: "Palette"
       },
       {
         id: "ui-ux-architecture",
-        title: "Product UI/UX & Information Architecture",
-        tagline: "User flows, high-fidelity UI & interactive prototypes",
-        description: "Research-backed web application interfaces engineered for complex workflows, multi-step SaaS portals, and high-frequency dashboards.",
+        title: "UI/UX Produit & Architecture d'Information",
+        tagline: "Flux utilisateurs, UI haute fidélité & prototypes interactifs",
+        description: "Interfaces web basées sur l'ergonomie pour flux complexes, portails SaaS multi-étapes et tableaux de bord à haute fréquence.",
         deliverables: [
-          "User Flow Mapping & Information Architecture",
-          "High-Fidelity Wireframes & App Layouts",
-          "Clickable Interactive Figma Prototypes",
-          "User Journey Micro-Interactions",
-          "Usability Evaluation & Design Specs"
+          "Cartographie des parcours & architecture d'information",
+          "Wireframes haute fidélité & écrans d'application",
+          "Prototypes Figma cliquables",
+          "Micro-interactions du parcours utilisateur",
+          "Audit d'utilisabilité & spécifications"
         ],
-        timeline: "Core Competency",
-        impactArea: "+65% Workflow Speed",
+        timeline: "Compétence Clé",
+        impactArea: "+65% Rapidité de Flux",
         iconName: "Layout"
       },
       {
         id: "brand-art-direction",
-        title: "Product Identity & Brand Systems",
-        tagline: "Visual brand language, typography & corporate identity",
-        description: "Creating cohesive visual identities for digital products, tech ventures, and enterprise software suites that convey market leadership.",
+        title: "Identité Produit & Systèmes de Marque",
+        tagline: "Langage visuel, typographie & identité d'entreprise",
+        description: "Création d'identités visuelles cohérentes pour produits numériques, startups technologiques et suites logicielles d'entreprise.",
         deliverables: [
-          "Corporate Brand Identity & Visual Guidelines",
-          "Custom Typography Scale & Pairing Rules",
-          "Iconography & Vector Illustration Library",
-          "Digital & Print Collateral Templates",
-          "Brand Manual & Visual Asset Repository"
+          "Identité visuelle & charte graphique d'entreprise",
+          "Échelle typographique personnalisée",
+          "Bibliothèque d'iconographie & illustrations vectorielles",
+          "Supports imprimés et numériques",
+          "Manuel de marque & référentiel d'actifs"
         ],
-        timeline: "Core Competency",
-        impactArea: "100% Brand Cohesion",
-        iconName: "Sparkles"
+        timeline: "Compétence Clé",
+        impactArea: "100% Cohérence de Marque",
+        iconName: "PenTool"
       }
     ]
   },
   {
     track: "Development",
-    subtitle: "Full-Stack Web Engineering & React Architecture",
-    description: "Translating product specs into clean, modular Next.js 15 & React 19 codebases engineered for speed, security, and enterprise scalability.",
+    subtitle: "Ingénierie Web Full-Stack & Architecture React",
+    description: "Traduction des spécifications en codebases modulaires et propres sous Next.js 15 & React 19 pensées pour la vitesse et la sécurité.",
     items: [
       {
         id: "nextjs-web-apps",
-        title: "Next.js 15 & React 19 Engineering",
-        tagline: "Modern full-stack web platforms built for performance & scale",
-        description: "Production web applications engineered with Next.js App Router, React Server Components, TypeScript, and clean architectural patterns.",
+        title: "Ingénierie Next.js 15 & React 19",
+        tagline: "Plateformes web full-stack bâties pour la performance",
+        description: "Applications web de production développées avec Next.js App Router, React Server Components, TypeScript et une architecture saine.",
         deliverables: [
-          "Clean Modular TypeScript Architecture",
-          "Tailwind CSS v4 Responsive Layouts",
-          "Framer Motion / Micro-Interaction Animation",
-          "State Management & API Integration",
-          "Automated Container & Cloud Deployment"
+          "Architecture TypeScript modulaire et propre",
+          "Mises en page responsives Tailwind CSS v4",
+          "Animations & micro-interactions Framer Motion",
+          "Gestion d'état & intégration d'API",
+          "Déploiement cloud & conteneurisé automatisé"
         ],
-        timeline: "Core Competency",
-        impactArea: "Production Grade",
+        timeline: "Compétence Clé",
+        impactArea: "Niveau Production",
         iconName: "Code2"
       },
       {
         id: "ecommerce-headless",
-        title: "Headless E-Commerce & Web Engines",
-        tagline: "High-conversion storefronts & transactional UI architectures",
-        description: "Custom digital storefronts engineered for sub-second page loads, custom configurators, and seamless international checkout flows.",
+        title: "E-Commerce Headless & Moteurs Web",
+        tagline: "Boutiques à forte conversion & architectures transactionnelles",
+        description: "Boutiques sur mesure optimisées pour un chargement sous la seconde, configurateurs interactifs et tunnels de paiement fluides.",
         deliverables: [
-          "Interactive Product Configurator UI",
-          "Secure Payment Gateway Integrations",
-          "Cart & Checkout Conversion Optimization",
-          "Inventory & REST API Synchronization",
-          "Real-time Analytics & Pixel Tracking"
+          "Configurateur produit interactif",
+          "Intégration de passerelles de paiement sécurisées",
+          "Optimisation conversion panier & commande",
+          "Synchronisation stocks & API REST",
+          "Analytique temps réel & suivi pixels"
         ],
-        timeline: "Core Competency",
-        impactArea: "Sub-Second Speed",
+        timeline: "Compétence Clé",
+        impactArea: "Vitesse Sous la Seconde",
         iconName: "ShoppingBag"
       },
       {
         id: "performance-seo",
-        title: "Core Web Vitals & Frontend Optimization",
-        tagline: "Refactoring web applications for 95+ Lighthouse scores",
-        description: "Deep technical optimization to eliminate layout shifts (CLS), reduce largest contentful paint (LCP), and meet strict enterprise SLA performance targets.",
+        title: "Core Web Vitals & Optimisation Frontend",
+        tagline: "Refonte applicative pour des scores Lighthouse 95+",
+        description: "Optimisation technique poussée pour éliminer les décalages de mise en page (CLS), réduire le LCP et respecter les SLA d'entreprise.",
         deliverables: [
-          "Core Web Vitals Diagnosis & Refactoring",
-          "Image & Asset Optimization Pipelines",
-          "Code Splitting & Bundle Size Minimization",
-          "WCAG AA Accessibility Compliance Fixes",
-          "Structured Data & Schema SEO Architecture"
+          "Diagnostic & refactorisation Core Web Vitals",
+          "Pipelines d'optimisation images & médias",
+          "Code splitting & réduction du bundle",
+          "Mises en conformité accessibilité WCAG AA",
+          "Données structurées Schema & SEO technique"
         ],
-        timeline: "Core Competency",
+        timeline: "Compétence Clé",
         impactArea: "Lighthouse 95+",
         iconName: "Zap"
       }
@@ -354,116 +457,116 @@ export const SERVICE_TRACKS: ServiceTrack[] = [
 ];
 
 export const TOOL_STACK: ToolStack[] = [
-  { name: "Figma", category: "Design", experience: "9+ Yrs", icon: "Figma", color: "#F24E1E" },
-  { name: "Adobe Illustrator", category: "Design", experience: "8+ Yrs", icon: "PenTool", color: "#FF9A00" },
-  { name: "Adobe Photoshop", category: "Design", experience: "8+ Yrs", icon: "Image", color: "#31A8FF" },
-  { name: "After Effects", category: "Design", experience: "6+ Yrs", icon: "Film", color: "#9999FF" },
-  { name: "Next.js 15", category: "Development", experience: "5+ Yrs", icon: "Globe", color: "#000000" },
-  { name: "React 19", category: "Development", experience: "6+ Yrs", icon: "Atom", color: "#61DAFB" },
-  { name: "TypeScript", category: "Development", experience: "5+ Yrs", icon: "FileCode", color: "#3178C6" },
-  { name: "Tailwind CSS v4", category: "Development", experience: "5+ Yrs", icon: "Wind", color: "#06B6D4" },
-  { name: "Motion / Framer", category: "Development", experience: "4+ Yrs", icon: "Layers", color: "#0055FF" },
-  { name: "Node.js & Express", category: "Development", experience: "5+ Yrs", icon: "Server", color: "#339933" },
-  { name: "Git & GitHub", category: "Workflow", experience: "7+ Yrs", icon: "GitBranch", color: "#F05032" },
-  { name: "Vercel / Cloud", category: "Workflow", experience: "5+ Yrs", icon: "Cloud", color: "#000000" },
+  { name: "Figma", category: "Design", experience: "9+ ans", icon: "Figma", color: "#F24E1E" },
+  { name: "Adobe Illustrator", category: "Design", experience: "8+ ans", icon: "PenTool", color: "#FF9A00" },
+  { name: "Adobe Photoshop", category: "Design", experience: "8+ ans", icon: "Image", color: "#31A8FF" },
+  { name: "After Effects", category: "Design", experience: "6+ ans", icon: "Film", color: "#9999FF" },
+  { name: "Next.js 15", category: "Development", experience: "5+ ans", icon: "Globe", color: "#000000" },
+  { name: "React 19", category: "Development", experience: "6+ ans", icon: "Atom", color: "#61DAFB" },
+  { name: "TypeScript", category: "Development", experience: "5+ ans", icon: "FileCode", color: "#3178C6" },
+  { name: "Tailwind CSS v4", category: "Development", experience: "5+ ans", icon: "Wind", color: "#06B6D4" },
+  { name: "Motion / Framer", category: "Development", experience: "4+ ans", icon: "Layers", color: "#0055FF" },
+  { name: "Node.js & Express", category: "Development", experience: "5+ ans", icon: "Server", color: "#339933" },
+  { name: "Git & GitHub", category: "Workflow", experience: "7+ ans", icon: "GitBranch", color: "#F05032" },
+  { name: "Vercel / Cloud", category: "Workflow", experience: "5+ ans", icon: "Cloud", color: "#000000" },
 ];
 
 export const TIMELINE: TimelineItem[] = [
   {
-    year: "2024 — Present",
-    role: "Lead Designer & Senior Frontend Engineer",
+    year: "2024 — Présent",
+    role: "Lead Designer & Ingénieur Frontend Senior",
     company: "Apex Digital Agency",
-    location: "Casablanca Sidi Maarouf, Morocco",
-    description: "Architecting enterprise digital platforms, graphic design systems, and React/Next.js web applications as a solo hybrid Designer & Developer.",
-    skills: ["Next.js", "Design Systems", "Product Strategy", "TypeScript", "Team Leadership"]
+    location: "Casablanca Sidi Maarouf, Maroc",
+    description: "Architecture de plateformes digitales d'entreprise, systèmes de design graphique et applications web React/Next.js en profil hybride.",
+    skills: ["Next.js", "Design Systems", "Stratégie Produit", "TypeScript", "Direction Technique"]
   },
   {
     year: "2022 — 2024",
-    role: "Senior UI/UX Product Engineer",
+    role: "Ingénieur Produit UI/UX Senior",
     company: "TechPulse Enterprise Solutions",
-    location: "Casablanca, Morocco",
-    description: "Designed and engineered multi-currency fintech web applications, healthcare dashboards, and high-traffic e-commerce systems. Standardized cross-department Figma-to-Code component tokens.",
-    skills: ["Figma Tokens", "Tailwind CSS", "React 18", "Fintech UX", "REST APIs"]
+    location: "Casablanca, Maroc",
+    description: "Conception et développement d'applications fintech multi-devises, tableaux de bord médicaux et systèmes e-commerce à fort trafic.",
+    skills: ["Tokens Figma", "Tailwind CSS", "React 18", "UX Fintech", "APIs REST"]
   },
   {
     year: "2020 — 2022",
-    role: "UI/UX & Frontend Developer",
+    role: "Développeur UI/UX & Frontend",
     company: "Global Media Systems",
-    location: "Casablanca Sidi Maarouf, Morocco",
-    description: "Engineered responsive web portals, internal management software, and client-facing dashboards with strict WCAG accessibility and performance targets.",
-    skills: ["React", "UI Components", "Accessibility (WCAG)", "TypeScript", "HTML5/CSS3"]
+    location: "Casablanca Sidi Maarouf, Maroc",
+    description: "Développement de portails web responsives, logiciels de gestion internes et interfaces clients conformes aux normes WCAG.",
+    skills: ["React", "Composants UI", "Accessibilité (WCAG)", "TypeScript", "HTML5/CSS3"]
   },
   {
     year: "2018 — 2020",
-    role: "Visual Designer & Frontend Specialist",
+    role: "Designer Visuel & Spécialiste Frontend",
     company: "Creative Vision Studio",
-    location: "Casablanca, Morocco",
-    description: "Created corporate visual identities, kinetic motion graphics campaigns, and responsive web layouts for commercial enterprise brands.",
-    skills: ["Illustrator", "Photoshop", "After Effects", "Typography", "Web Engineering"]
+    location: "Casablanca, Maroc",
+    description: "Création d'identités visuelles d'entreprise, campagnes motion design et intégrations web responsives pour marques commerciales.",
+    skills: ["Illustrator", "Photoshop", "After Effects", "Typographie", "Ingénierie Web"]
   }
 ];
 
 export const STATS: StatItem[] = [];
 
 export const GRAPHIC_BRAND_SKILLS = {
-  title: "Graphic & Brand Design Skills",
+  title: "Compétences Design Graphique & Marque",
   items: [
     {
-      name: "Brand Identity & Strategy",
-      skills: ["Logo Design", "Visual Identity", "Brand Guidelines (Charte Graphique)", "Brand Storytelling"]
+      name: "Identité de Marque & Stratégie",
+      skills: ["Création de Logos", "Identité Visuelle", "Charte Graphique", "Storytelling de Marque"]
     },
     {
-      name: "Graphic Design & Print",
-      skills: ["Typography", "Color Theory", "Layout Design", "Packaging", "Print Production", "Posters & Vector Art"]
+      name: "Design Graphique & Impression",
+      skills: ["Typographie", "Théorie des Couleurs", "Mise en Page", "Packaging", "Prépresse & Print", "Affiches & Art Vectoriel"]
     },
     {
-      name: "Digital & Social Media Design",
-      skills: ["Social Media Kits", "Digital Ads", "Banners", "Marketing Collateral"]
+      name: "Design Digital & Réseaux Sociaux",
+      skills: ["Kits Réseaux Sociaux", "Publicités Digitales", "Bannières", "Supports Marketing"]
     },
     {
-      name: "UI/UX Design",
-      skills: ["Wireframing", "Prototyping", "User Flow", "Interface Design", "Design Systems"]
+      name: "Design UI/UX",
+      skills: ["Wireframing", "Prototypage", "Parcours Utilisateur", "Design d'Interface", "Design Systems"]
     }
   ]
 };
 
 export const WEB_DEV_SKILLS = {
-  title: "Web Development & Technical Skills",
+  title: "Compétences Développement Web & Technique",
   items: [
     {
-      name: "Front-End Development",
-      skills: ["HTML5", "CSS3", "JavaScript (ES6+)", "Modern CSS Frameworks (Tailwind CSS, Bootstrap)"]
+      name: "Développement Front-End",
+      skills: ["HTML5", "CSS3", "JavaScript (ES6+)", "Frameworks CSS Modernes (Tailwind CSS, Bootstrap)"]
     },
     {
-      name: "Web Design & CMS Platforms",
-      skills: ["Responsive Web Design", "Webflow", "WordPress", "Elementor"]
+      name: "Web Design & Plateformes CMS",
+      skills: ["Web Design Responsive", "Webflow", "WordPress", "Elementor"]
     },
     {
       name: "Performance & Standards",
-      skills: ["Cross-Browser Compatibility", "Web Accessibility (WCAG)", "Basic SEO", "Site Speed Optimization"]
+      skills: ["Compatibilité Multi-Navigateurs", "Accessibilité Web (WCAG)", "Bases SEO", "Optimisation de Vitesse"]
     },
     {
-      name: "Deployment & Management",
-      skills: ["Domain Setup", "Hosting Management", "CPanel", "Basic Version Control (Git/GitHub)"]
+      name: "Déploiement & Gestion",
+      skills: ["Configuration de Domaines", "Gestion d'Hébergement", "cPanel", "Contrôle de Version (Git/GitHub)"]
     }
   ]
 };
 
 export const SOFTWARE_TOOLS: SoftwareToolGroup[] = [
   {
-    category: "Design & Branding",
+    category: "Design & Identité",
     tools: ["Adobe Illustrator", "Adobe Photoshop", "Adobe InDesign"]
   },
   {
-    category: "UI/UX & Prototyping",
+    category: "UI/UX & Prototypage",
     tools: ["Figma", "Adobe XD"]
   },
   {
-    category: "Development & Code",
+    category: "Développement & Code",
     tools: ["VS Code", "Git", "GitHub"]
   },
   {
-    category: "Content & Web",
+    category: "Contenu & Web",
     tools: ["WordPress", "Webflow"]
   }
 ];
@@ -473,6 +576,7 @@ export const SKILLS: SkillItem[] = [];
 export const TESTIMONIALS: Testimonial[] = [];
 
 export const CLIENT_LOGOS = [
+  { name: "MAGICOO STORE", logo: "MAGICOO STORE" },
   { name: "PRISM", logo: "PRISM" },
   { name: "ZAPHYRE", logo: "ZAPHYRE" },
   { name: "MOMENTO", logo: "MOMENTO" },

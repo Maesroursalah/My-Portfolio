@@ -1,9 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import { useTheme } from './ThemeContext';
 
 export const CanvasBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const { theme } = useTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -38,8 +36,8 @@ export const CanvasBackground: React.FC = () => {
 
     window.addEventListener('mousemove', handleMouseMove);
 
-    // Node particles configuration
-    const particleCount = Math.min(Math.floor((width * height) / 18000), 50);
+    // Subtle geometric ambient particles in sage-mint
+    const particleCount = Math.min(Math.floor((width * height) / 28000), 32);
     const particles: Array<{
       x: number;
       y: number;
@@ -53,94 +51,66 @@ export const CanvasBackground: React.FC = () => {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        size: Math.random() * 2 + 1,
-        alpha: Math.random() * 0.5 + 0.2,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        size: Math.random() * 1.8 + 0.8,
+        alpha: Math.random() * 0.3 + 0.12,
       });
     }
 
     const render = () => {
-      // Smooth lerp mouse position
       mouse.x += (mouse.targetX - mouse.x) * 0.05;
       mouse.y += (mouse.targetY - mouse.y) * 0.05;
 
       ctx.clearRect(0, 0, width, height);
 
-      const isDark = theme === 'dark';
-
-      // Draw subtle ambient radial glow centered on mouse
+      // Subtle sage-mint ambient glow centered on pointer
       const gradient = ctx.createRadialGradient(
         mouse.x,
         mouse.y,
         0,
         mouse.x,
         mouse.y,
-        Math.max(width, height) * 0.4
+        Math.max(width, height) * 0.35
       );
 
-      if (isDark) {
-        gradient.addColorStop(0, 'rgba(230, 40, 59, 0.14)'); // Deep Crimson Red glow
-        gradient.addColorStop(0.5, 'rgba(128, 20, 29, 0.05)');
-        gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      } else {
-        gradient.addColorStop(0, 'rgba(230, 40, 59, 0.15)');
-        gradient.addColorStop(0.6, 'rgba(159, 18, 57, 0.05)');
-        gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      }
+      gradient.addColorStop(0, 'rgba(98, 159, 150, 0.07)');
+      gradient.addColorStop(0.55, 'rgba(213, 236, 232, 0.04)');
+      gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
 
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, width, height);
 
-      // Render connected particles in deep ruby crimson & rose tones
-      const nodeColor = '230, 40, 59';
+      const nodeColor = '98, 159, 150';
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-
         p.x += p.vx;
         p.y += p.vy;
 
         if (p.x < 0 || p.x > width) p.vx *= -1;
         if (p.y < 0 || p.y > height) p.vy *= -1;
 
-        // Draw particle node
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${nodeColor}, ${p.alpha * (isDark ? 0.6 : 0.4)})`;
+        ctx.fillStyle = `rgba(${nodeColor}, ${p.alpha * 0.5})`;
         ctx.fill();
 
-        // Connect nearby nodes
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dx = p.x - p2.x;
           const dy = p.y - p2.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
 
-          if (dist < 130) {
+          if (dist < 120) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            const lineAlpha = (1 - dist / 130) * 0.15;
+            const lineAlpha = (1 - dist / 120) * 0.08;
             ctx.strokeStyle = `rgba(${nodeColor}, ${lineAlpha})`;
-            ctx.lineWidth = 0.8;
+            ctx.lineWidth = 0.7;
             ctx.stroke();
           }
-        }
-
-        // Connect to mouse if within distance
-        const mdx = p.x - mouse.x;
-        const mdy = p.y - mouse.y;
-        const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
-
-        if (mdist < 180) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          const mAlpha = (1 - mdist / 180) * 0.25;
-          ctx.strokeStyle = `rgba(${nodeColor}, ${mAlpha})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
         }
       }
 
@@ -154,12 +124,12 @@ export const CanvasBackground: React.FC = () => {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
     };
-  }, [theme]);
+  }, []);
 
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-0 h-full w-full opacity-70"
+      className="pointer-events-none fixed inset-0 z-0 h-full w-full opacity-80"
     />
   );
 };
