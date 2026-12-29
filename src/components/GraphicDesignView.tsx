@@ -3,113 +3,30 @@ import { ArrowUpRight, Video, Palette, Printer, LayoutGrid } from 'lucide-react'
 import { motion } from 'motion/react';
 import { useLanguage } from './LanguageContext';
 import { onImageError } from '../lib/imgFallback';
+import { GRAPHIC_PROJECTS } from '../data/portfolioData';
+import { GraphicCategoryType } from '../types';
 
 interface GraphicDesignViewProps {
   onNavigateHome?: () => void;
   onSelectProject?: (projectId: string) => void;
 }
 
-type CategoryType = 'all' | 'social-media-ads' | 'logo' | 'print-works';
-
-interface GraphicProjectItem {
-  id: string;
-  category: Exclude<CategoryType, 'all'>;
-  categoryLabelKey: string;
-  titleKey: string;
-  descKey: string;
-  countText: string;
-  mediaType: 'image' | 'video' | 'empty';
-  mediaSrc?: string;
-  alt?: string;
-  contain?: boolean;
-}
-
 export const GraphicDesignView: React.FC<GraphicDesignViewProps> = ({ onSelectProject }) => {
   const { t } = useLanguage();
-  const [selectedCategory, setSelectedCategory] = useState<CategoryType>('all');
+  const [selectedCategory, setSelectedCategory] = useState<GraphicCategoryType>('all');
 
-  const categories: { id: CategoryType; label: string; count: number; icon: React.FC<{ className?: string }> }[] = [
+  const categories: { id: GraphicCategoryType; label: string; count: number; icon: React.FC<{ className?: string }> }[] = [
     { id: 'all', label: t('cat_all'), count: 6, icon: LayoutGrid },
     { id: 'social-media-ads', label: t('cat_social_media'), count: 2, icon: Video },
     { id: 'logo', label: t('cat_logo'), count: 1, icon: Palette },
     { id: 'print-works', label: t('cat_print'), count: 3, icon: Printer },
   ];
 
-  const projects: GraphicProjectItem[] = [
-    {
-      id: 'ozonexpress',
-      category: 'social-media-ads',
-      categoryLabelKey: 'cat_social_media',
-      titleKey: 'project_ozonexpress_title',
-      descKey: 'project_ozonexpress_desc',
-      countText: '6 Créations',
-      mediaType: 'image',
-      mediaSrc: 'https://cdn.jsdelivr.net/gh/Maesroursalah/portfolio@main/ozonexpress01/FIRST.png',
-      alt: 'Campagne OZONEXPRESS',
-    },
-    {
-      id: 'momento-ads',
-      category: 'social-media-ads',
-      categoryLabelKey: 'cat_social_media',
-      titleKey: 'project_momento_title',
-      descKey: 'project_momento_desc',
-      countText: '3 Spots Vidéo',
-      mediaType: 'video',
-      mediaSrc: 'https://cdn.jsdelivr.net/gh/Maesroursalah/portfolio@main/momento%20ads/momento.webm',
-      alt: 'Publicités Momento Watch',
-    },
-    {
-      id: 'belive',
-      category: 'logo',
-      categoryLabelKey: 'cat_logo',
-      titleKey: 'project_belive_title',
-      descKey: 'project_belive_desc',
-      countText: '3 Visuels',
-      mediaType: 'image',
-      mediaSrc: 'https://cdn.jsdelivr.net/gh/Maesroursalah/portfolio@main/beliver/Beige%20Et%20Vert%20Elegant%20Moderne%20Et%20Simple%20Marque%20Beaut%C3%A9%20%20Logo%20-%201.png',
-      alt: 'Identité & Logo BELIVE',
-      contain: true,
-    },
-    {
-      id: 'black-hole',
-      category: 'print-works',
-      categoryLabelKey: 'cat_print',
-      titleKey: 'project_blackhole_title',
-      descKey: 'project_blackhole_desc',
-      countText: '10 Créations',
-      mediaType: 'image',
-      mediaSrc: 'https://cdn.jsdelivr.net/gh/Maesroursalah/portfolio@main/black%20hole/Golden%20Bear%20Raglan%20Wool%20Varsity%20Jackets%20(1)%20copy.jpg',
-      alt: 'Créations Black Hole - Veste Varsity & Streetwear',
-    },
-    {
-      id: 'nixx-menu',
-      category: 'print-works',
-      categoryLabelKey: 'cat_print',
-      titleKey: 'project_nixx_menu_title',
-      descKey: 'project_nixx_menu_desc',
-      countText: 'Print & Digital',
-      mediaType: 'image',
-      mediaSrc: 'https://cdn.jsdelivr.net/gh/Maesroursalah/portfolio@main/nixx%20menu_page-0001.jpg',
-      alt: 'Design Éditorial NIXX Menu',
-    },
-    {
-      id: 'habillage-motobikes',
-      category: 'print-works',
-      categoryLabelKey: 'cat_print',
-      titleKey: 'project_habillage_motobikes_title',
-      descKey: 'project_habillage_motobikes_desc',
-      countText: '13 Créations',
-      mediaType: 'image',
-      mediaSrc: 'https://maesroursalah.github.io/portfolio/designed/R1/Gemini_Generated_Image_9de5bda9851cc26f.jpeg',
-      alt: 'Habillage Motobikes — Kits Déco & Covering Moto',
-    },
-  ];
-
   const currentCategoryObj = categories.find((c) => c.id === selectedCategory) || categories[0];
 
   const visibleProjects = selectedCategory === 'all'
-    ? projects
-    : projects.filter((p) => p.category === selectedCategory);
+    ? GRAPHIC_PROJECTS
+    : GRAPHIC_PROJECTS.filter((p) => p.category === selectedCategory);
 
   return (
     <div className="py-7 sm:py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[70vh] space-y-6 sm:space-y-8">

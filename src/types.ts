@@ -159,3 +159,19 @@ export interface SkillItem {
   category: 'Design' | 'Development';
   level: number; // 0 - 100
 }
+
+export type GraphicCategoryType = 'all' | 'social-media-ads' | 'logo' | 'print-works';
+
+export interface GraphicProjectItem {
+  id: string;
+  category: Exclude<GraphicCategoryType, 'all'>;
+  categoryLabelKey: string;
+  titleKey: string;
+  descKey: string;
+  countText: string;
+  mediaType: 'image' | 'video' | 'empty';
+  mediaSrc?: string;
+  alt?: string;
+  contain?: boolean;
+}
+

@@ -194,6 +194,7 @@ export default function App() {
                 <Marquee />
                 <SelectedWork
                   onSelectCaseStudy={handleSelectCaseStudy}
+                  onSelectGraphicProject={(id) => handlePageChange(id)}
                   onViewAll={() => handlePageChange('work')}
                 />
               </motion.div>
